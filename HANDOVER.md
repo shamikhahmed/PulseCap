@@ -99,3 +99,9 @@ open screen-gallery.html      # Dark/Light + viewport + section filters
 ## Where decisions live
 - Capricorn-Brain project note
 - `CHANGELOG.md` / `docs/V6-NORTHSTAR.md` / `ROADMAP.md`
+
+## Motion contract (2026-11-26)
+
+- Motion contract: re-synced `capricorn-core.css` + `capricorn-motion.js` from `capricorn-tooling/shared/design-system` (tokens `--cap-dur-*`, splash, view transitions). App shells keep `data-cap-app="1"` instant reveals (no marketing scrub). See `docs/MOTION.md`.
+
+Source: `../capricorn-tooling/shared/design-system/` via `node scripts/sync-design-system.mjs`.
