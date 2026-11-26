@@ -25,11 +25,11 @@
   --tracking-label: 0.06em;
 
   /* Motion */
-  --dur-fast: 120ms;
+  --dur-fast: var(--cap-dur-press); /* was 120ms */
   --dur-med: 220ms;
   --dur-slow: 360ms;
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: var(--cap-ease-spring); /* was cubic-bezier(0.34, 1.56, 0.64, 1) */
+  --ease: var(--cap-ease); /* was cubic-bezier(0.22, 1, 0.36, 1) */
   --snap: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Shadows / elevation */
