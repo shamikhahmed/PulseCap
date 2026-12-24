@@ -1,3 +1,7 @@
+## [6.47.2] — 2026-12-24 · One object per app
+
+- Light theme: the weight plate now stands on a light page, so the session name is readable. The bottom bar is white to match.
+
 ## [6.47.1] — 2026-12-24 · One object per app
 
 - A check-in with 0 soreness or 0 stress is saved as 0. It used to turn into 3 or 4 and lower your readiness.

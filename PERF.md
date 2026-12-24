@@ -6,14 +6,14 @@
 
 | Metric | Budget | Measured | Pass |
 |--------|-------:|---------:|:----:|
-| DOMContentLoaded | ≤8000ms | 76ms | yes |
-| Wall-clock ready (go/S) | ≤20000ms | 131ms | yes |
+| DOMContentLoaded | ≤8000ms | 88ms | yes |
+| Wall-clock ready (go/S) | ≤20000ms | 139ms | yes |
 | Critical CSS+JS bytes | ≤921600 | 631764 | yes |
-| Max route go() | ≤800ms | 42ms (avg 33) | yes |
+| Max route go() | ≤800ms | 40ms (avg 32) | yes |
 
 ## Route samples
 
-`34, 32, 33, 42, 24` ms for workout→progress→my-plan→settings→dashboard
+`31, 31, 33, 40, 27` ms for workout→progress→my-plan→settings→dashboard
 
 ## Critical assets
 

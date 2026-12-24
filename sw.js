@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsecap-v64710';
+const CACHE = 'pulsecap-v64720';
 const ASSETS = [
   './',
   './index.html',
@@ -42,6 +42,7 @@ const ASSETS = [
   './css/cap-poster.css',
   './assets/welcome.webp',
   './assets/scene.webp',
+  './assets/scene-light.webp',
   './css/tokens.css',
   './css/cap-motion-tokens.css',
   './css/tokens.base.css',

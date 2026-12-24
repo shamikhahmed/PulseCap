@@ -57,7 +57,10 @@ body:has(.cap-poster--under) .fab-premium{display:none}
 .dash-session.card .btn-primary{min-height:56px;border-radius:14px;font-size:17px;font-weight:700;background:#ff6a2b;color:#1b0a02;box-shadow:none}
 .dash-screen .topbar{position:relative}
 .nav.cap-premium-nav,#nav.cap-premium-nav,body[data-cap-app="1"] #nav{background:#121214;border-color:rgb(255 255 255/.08)}
-[data-theme="light"] #nav.cap-premium-nav{background:#fff}
+[data-theme="light"] body[data-cap-app="1"] #nav,body[data-cap-app="1"][data-theme="light"] #nav,[data-theme="light"] #nav.cap-premium-nav{background:#fff;border-color:rgb(0 0 0/.08)}
 .pad-16>.card,.screen-pad>.card{margin-inline:0}
 .btn-primary{background:#ff6a2b;color:#1b0a02;box-shadow:none}
 .dash-session.card .btn-ghost{min-height:48px;border:0;background:none}
+/* Light theme: the same object on a see-through ground, so it stands on the page itself */
+[data-theme="light"] .dash-session.card::before{background-image:url(../assets/scene-light.webp)}
+[data-theme="light"] #nav.cap-premium-nav{box-shadow:0 -1px 0 rgb(0 0 0/.06)!important}
