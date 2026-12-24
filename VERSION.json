@@ -1,8 +1,8 @@
 {
   "app": "PulseCap",
-  "version": "6.47.3",
-  "swCache": "pulsecap-v64730",
+  "version": "6.47.4",
+  "swCache": "pulsecap-v64740",
   "updated": "2026-12-24",
-  "notes": "V5 §73: inline fixed splash; intro 100%; body svh · v7 HIG · v7-fix: VERSION.swCache synced to pulsecap-v64730",
+  "notes": "V5 §73: inline fixed splash; intro 100%; body svh · v7 HIG · v7-fix: VERSION.swCache synced to pulsecap-v64740",
   "motionContract": "capricorn-tooling/shared/design-system/MOTION.md"
 }

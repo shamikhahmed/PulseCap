@@ -5,7 +5,7 @@
 
 ![A 20 kilogram weight plate](assets/pitch/object.webp)
 
-**Version:** 6.47.3 · [Open PulseCap](https://shamikhahmed.github.io/PulseCap/) · [Presentation](https://shamikhahmed.github.io/PulseCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/pulsecap/)
+**Version:** 6.47.4 · [Open PulseCap](https://shamikhahmed.github.io/PulseCap/) · [Presentation](https://shamikhahmed.github.io/PulseCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/pulsecap/)
 
 <p><img src="assets/pitch/1.webp" alt="Today, decided." width="200"> <img src="assets/pitch/2.webp" alt="Today, decided." width="200"> <img src="assets/pitch/3.webp" alt="It knows a sore shoulder." width="200"> <img src="assets/pitch/4.webp" alt="Progress you can point at." width="200"></p>
 
