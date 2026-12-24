@@ -17,28 +17,14 @@ const ReadinessEngine = {
         if (age >= 2) r = {};
       }
       const ws = S.g('workouts') || [];
-      let score = 100;
-      const sleep = r.sleep || 7.5;
-      if (sleep < 5) score -= 35;
-      else if (sleep < 6) score -= 22;
-      else if (sleep < 7) score -= 12;
-      else if (sleep >= 8) score += 5;
-      const soreness = r.soreness || 3;
-      score -= soreness * 4;
-      const stress = r.stress || 4;
-      score -= stress * 2.5;
-      const energy = r.energy || 7;
-      score += (energy - 5) * 3;
-      const hydration = r.hydration || 2.5;
-      if (hydration < 1.5) score -= 8;
-      else if (hydration >= 3) score += 3;
+      let score = ReadinessEngine.fromCheckIn(r);
       const recentTraining = ws.filter(w => daysAgo(w.date) < 3).length;
       if (recentTraining >= 3) score -= 15;
       else if (recentTraining >= 2) score -= 5;
       /* Days trained in a row, not the kept-the-plan streak (that counts rest days). */
       const streak = StreakEngine.trainingRun();
       const r_check = S.g('recovery') || {};
-      const recentSoreness = r_check.soreness || 3;
+      const recentSoreness = r_check.soreness ?? 3;
       if (streak >= 7 && recentSoreness >= 5) score -= 15;
       else if (streak >= 7) score -= 8;
       else if (streak >= 5 && recentSoreness >= 6) score -= 8;
@@ -54,6 +40,22 @@ const ReadinessEngine = {
       }
       return score;
     } catch(e) { return 70; }
+  },
+  /* The part of the score that comes from one check-in. 0 is a real answer, not a missing one. */
+  fromCheckIn(r) {
+    let score = 100;
+    const sleep = r.sleep ?? 7.5;
+    if (sleep < 5) score -= 35;
+    else if (sleep < 6) score -= 22;
+    else if (sleep < 7) score -= 12;
+    else if (sleep >= 8) score += 5;
+    score -= (r.soreness ?? 3) * 4;
+    score -= (r.stress ?? 4) * 2.5;
+    score += ((r.energy ?? 7) - 5) * 3;
+    const hydration = r.hydration ?? 2.5;
+    if (hydration < 1.5) score -= 8;
+    else if (hydration >= 3) score += 3;
+    return score;
   },
   /* True when the score rests on a real check-in, not on default values. */
   hasCheckIn() {
@@ -77,7 +79,7 @@ const ReadinessEngine = {
     return { l:'Rest Day', cls:'rl-rest' };
   },
   message(score) {
-    if (score >= 85) return 'All systems optimal. Chase PRs and push hard today — your body is primed.';
+    if (score >= 85) return 'You logged a good night and feel fresh. A fine day for your heavier sets, if the warm-up agrees.';
     if (score >= 70) return 'Ready to train. Stick to your planned weights and listen to your body.';
     if (score >= 50) return 'Moderate readiness. Reduce intensity 10-15% and focus on quality over quantity.';
     return 'Recovery is low. Consider rest or a light mobility session today.';
@@ -1741,14 +1743,14 @@ const CoachEngine = {
       }
 
       const sleep = r.sleep || 7.5;
-      if (sleep < 6) msgs.push({t:'Critical Sleep Debt',
+      if (sleep < 6) msgs.push({t:'Short night',
         m:m3('Under 6 hours hurts muscle protein synthesis and performance. 8+ hours tonight is the priority.',
              'Short sleep slows recovery. One full night without sleep cut muscle protein synthesis by 18% in a small study.',
-             'Under 6 hours. Weak. Fix it — sleep is where you grow.'),
+             'Under 6 hours. Go lighter today and get to bed early. Sleep is where you grow.'),
         i:'😴',c:'var(--danger)'});
-      else if (sleep >= 8) msgs.push({t:'Optimal Recovery',
-        m:m3('8+ hours logged — your body is primed. Peak output is available today.',
-             '8h+ sleep: full GH release window, complete MPS cycle, optimal CNS state.',
+      else if (sleep >= 8) msgs.push({t:'Well rested',
+        m:m3('8+ hours logged. A good day to try your heavier sets.',
+             '8 hours or more. Longer sleep is linked with better strength and power the next day.',
              '8 hours. Now perform. No excuses today.'),
         i:'⚡',c:'var(--success)'});
 
@@ -1756,9 +1758,9 @@ const CoachEngine = {
         const calories = S.g('nutrition.todayCalories') || 0;
         const target = user.calorieTarget || 2000;
         if (calories > target * 0.95) msgs.push({t:'Calorie Target',
-          m:m3('You\'re at or above your calorie target. Keep activity high and consider a short cardio session after training.',
-               'Caloric intake approaching target threshold. Post-training LISS recommended for additional deficit.',
-               'At your calories. Don\'t blow it. Hit the cardio after training.'),
+          m:m3('You are close to your calorie target for today. Nothing to make up for: one day does not decide anything.',
+               'Intake is near target. Weekly average matters more than a single day, so there is no need to train it off.',
+               'At your calories. Good. Hungry later? Eat protein and vegetables, and move on.'),
           i:'🔥',c:'var(--warn)'});
       }
 

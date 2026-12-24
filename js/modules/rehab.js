@@ -303,8 +303,7 @@ reg('rehab', function() {
   }
 
   return '<div class="topbar"><div class="topbar-title">Rehab & Recovery</div></div>' +
-    '<p style="padding:8px 16px 0;font-size:12px;color:var(--txt3);line-height:1.45">Rehab tools are educational — not medical advice. See a clinician for injuries.</p>' +
-    '<div style="margin:0 16px 14px;padding:14px;background:rgba(255,159,10,0.08);border:1px solid rgba(255,159,10,0.24);border-radius:14px;font-size:12px;line-height:1.55;color:var(--txt2)"><strong>Educational guidance only.</strong> PulseCap cannot diagnose injuries or clear return to sport. Seek urgent care for severe pain, deformity, loss of function, numbness, breathing trouble, or rapidly worsening symptoms.</div>' +
+    '<div style="margin:16px 16px 14px;padding:14px;background:rgba(255,159,10,0.08);border:1px solid rgba(255,159,10,0.24);border-radius:14px;font-size:12px;line-height:1.55;color:var(--txt2)"><strong>Educational guidance only.</strong> PulseCap cannot diagnose injuries or clear return to sport. Seek urgent care for severe pain, deformity, loss of function, numbness, breathing trouble, or rapidly worsening symptoms.</div>' +
     activeSection +
     sh('Log New Injury', '+ Log', 'showLogInjuryModal()') +
     sh('Injury Library') +

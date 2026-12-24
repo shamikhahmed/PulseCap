@@ -94,7 +94,7 @@ reg('equipment-setup', function() {
 
     '<div class="screen-pad">' +
     '<p class="mod-lede" style="padding:0;margin-bottom:12px">Pick machine <strong>types</strong> you can use. Brand is optional — a Life Fitness leg press and a generic leg press both count as a leg press. Plate numbers are not comparable across brands.</p>' +
-    '<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">' + envBtns + '</div>' +
+    '<div class="eq-envs">' + envBtns + '</div>' +
     '<div class="field-wrap"><label class="field-label" for="eq-search">Search</label>' +
     '<input id="eq-search" class="field" type="search" placeholder="leg press, cables, Rogue…" value="' + esc(_eqQuery) + '" oninput="_eqSearch(this.value)" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>' +
     '<div class="field-wrap"><label class="field-label">Filter by brand (optional)</label>' +

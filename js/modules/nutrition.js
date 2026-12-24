@@ -185,9 +185,9 @@ function _mealPresets() {
   ];
   return sh('Quick Add') +
     '<div  class="pad-x-16-b">' +
-    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">' +
     chips.map(function(c) {
-      return '<button type="button" onclick="showMealPresets(\'' + c.key + '\')" style="flex:1;min-width:72px;padding:10px 8px;background:var(--bg4);border:1px solid var(--border);border-radius:12px;color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px">' +
+      return '<button type="button" onclick="showMealPresets(\'' + c.key + '\')" style="padding:12px 8px;min-height:48px;background:var(--bg4);border:1px solid var(--border);border-radius:12px;color:var(--txt);font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px">' +
         '<span style="color:var(--c1);display:inline-flex">' + icon(c.icon, 16) + '</span>' + esc(c.label) + '</button>';
     }).join('') +
     '</div>' +

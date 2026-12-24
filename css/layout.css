@@ -87,7 +87,7 @@
   position: sticky; top: 0; z-index: 100;
   padding: 12px 16px 12px;
   padding-top: calc(12px + var(--top-safe));
-  display: flex; justify-content: space-between; align-items: flex-end;
+  display: flex; justify-content: flex-start; align-items: center; gap: 12px;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -111,8 +111,10 @@
 }
 .topbar-date { font-size: 13px; color: var(--txt3); margin-top: 2px; font-weight: 500; }
 .topbar-title { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--txt); }
+/* Whatever follows the title sits at the far side. */
+.topbar > .topbar-title ~ :last-child { margin-inline-start: auto; }
 .topbar-sub { font-size: 12px; color: var(--txt3); margin-top: 2px; }
-.topbar-right { display: flex; gap: 8px; align-items: center; padding-bottom: 2px; }
+.topbar-right { display: flex; gap: 8px; align-items: center; margin-inline-start: auto; }
 
 .topbar-icon {
   width: 44px; height: 44px; border-radius: 50%;
@@ -125,7 +127,7 @@
 
 /* ── Section header ─────────────────────────── */
 .sh {
-  padding: 20px 20px 10px;
+  padding: 24px 16px 12px;
   display: flex; justify-content: space-between; align-items: center;
 }
 .sh-t { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; color: var(--txt); }
@@ -770,12 +772,14 @@ textarea:focus-visible,
   border: 1px solid var(--border);
 }
 .back-chip {
-  background: none;
-  border: none;
-  color: var(--txt3);
+  width: 44px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--txt);
   cursor: pointer;
-  font-size: 14px;
-  padding: 0 var(--space-4);
+  font-size: 16px;
+  padding: 0;
   touch-action: manipulation;
 }
 
@@ -919,3 +923,6 @@ body.gym-floor #nav.cap-premium-nav .nav-label { font-size: 0.6875rem; }
   letter-spacing: 0.1em; color: var(--txt3); padding: 0 16px; margin-bottom: 8px;
 }
 .section-kicker-in { padding: 0; margin-bottom: 8px; }
+
+/* The first card never touches the title bar. */
+.topbar + .card-block, .topbar + [role="note"], .topbar + .rehab-boundary, .topbar + .banner { margin-top: 16px; }

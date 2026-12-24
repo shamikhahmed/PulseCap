@@ -1,3 +1,10 @@
+## [6.47.1] — 2026-12-24 · One object per app
+
+- A check-in with 0 soreness or 0 stress is saved as 0. It used to turn into 3 or 4 and lower your readiness.
+- The seven-day bars use the same sums as the readiness score.
+- Titles on inner pages sit next to the back button. Gym types, meals and check-in figures line up and are no longer cut off.
+- Coach messages no longer tell you to train off food, call you weak for a short night or promise peak performance.
+
 ## [6.47.0] — 2026-12-24 · One object per app
 
 - New splash and welcome screens built around a 20 kg plate, modelled and rendered for this app in Blender.

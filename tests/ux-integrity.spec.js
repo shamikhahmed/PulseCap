@@ -770,7 +770,7 @@ test.describe('Phase 29 — selected-chip on-accent contrast', () => {
           const hits = [];
           document.querySelectorAll('#view *').forEach(function(el) {
             const t = (el.textContent || '').trim();
-            if (t !== 'W1' && t !== 'Accumulation') return;
+            if (t !== 'W1' && t !== 'Build') return;
             const cs = getComputedStyle(el);
             const fg = parseColor(cs.color);
             const accent = parseColor(getComputedStyle(document.documentElement).getPropertyValue('--accent'));

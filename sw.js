@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsecap-v64613';
+const CACHE = 'pulsecap-v64710';
 const ASSETS = [
   './',
   './index.html',

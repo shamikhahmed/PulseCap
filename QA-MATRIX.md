@@ -5,21 +5,21 @@
 | Screen | Element | Expected | Actual | Status |
 |--------|---------|----------|--------|--------|
 | briefing | button "Switch profile" | visible control ≥40px min edge + accessible name (or hidden) | 106×44 name=true | pass |
-| briefing | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
-| briefing | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
-| briefing | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
+| briefing | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1087×56 name=true | pass |
+| briefing | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1087×48 name=true | pass |
+| briefing | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1087×48 name=true | pass |
 | briefing | button "Add chest volume — 6/12 sets this week. Open coach" | visible control ≥40px min edge + accessible name (or hidden) | 1088×45 name=true | pass |
 | dashboard | button "Switch profile" | visible control ≥40px min edge + accessible name (or hidden) | 106×44 name=true | pass |
-| dashboard | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1087×56 name=true | pass |
-| dashboard | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1087×48 name=true | pass |
-| dashboard | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1087×48 name=true | pass |
+| dashboard | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| dashboard | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
+| dashboard | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
 | dashboard | button "Add chest volume — 6/12 sets this week. Open coach" | visible control ≥40px min edge + accessible name (or hidden) | 1088×45 name=true | pass |
 | dashboard | click smoke "Switch profile" | responds without pageerror | ok | pass |
 | equipment-setup | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
-| equipment-setup | button "Commercial Gym" | visible control ≥40px min edge + accessible name (or hidden) | 265×40 name=true | pass |
-| equipment-setup | button "Home Gym" | visible control ≥40px min edge + accessible name (or hidden) | 267×40 name=true | pass |
-| equipment-setup | button "Outdoors / Park" | visible control ≥40px min edge + accessible name (or hidden) | 267×40 name=true | pass |
-| equipment-setup | button "Travel / Hotel" | visible control ≥40px min edge + accessible name (or hidden) | 267×40 name=true | pass |
+| equipment-setup | button "Commercial Gym" | visible control ≥40px min edge + accessible name (or hidden) | 540×40 name=true | pass |
+| equipment-setup | button "Home Gym" | visible control ≥40px min edge + accessible name (or hidden) | 540×40 name=true | pass |
+| equipment-setup | button "Outdoors / Park" | visible control ≥40px min edge + accessible name (or hidden) | 540×40 name=true | pass |
+| equipment-setup | button "Travel / Hotel" | visible control ≥40px min edge + accessible name (or hidden) | 540×40 name=true | pass |
 | equipment-setup | input "leg press, cables, Rogue…" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
 | equipment-setup | select "All brands (optional)Life FitnessTechnogymHammer StrengthPrecorMatrixCybexNautil" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | equipment-setup | button "Full Gym" | visible control ≥40px min edge + accessible name (or hidden) | 103×40 name=true | pass |
@@ -619,10 +619,10 @@
 | my-plan | button "Review last import" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
 | my-plan | click smoke "Review & install" | responds without pageerror | ok | pass |
 | nutrition | div[role=button] "+ Log" | visible control ≥40px min edge + accessible name (or hidden) | 35×27 name=true | pass |
-| nutrition | button "Breakfast" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
-| nutrition | button "Lunch" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
-| nutrition | button "Dinner" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
-| nutrition | button "Snacks" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
+| nutrition | button "Breakfast" | visible control ≥40px min edge + accessible name (or hidden) | 540×48 name=true | pass |
+| nutrition | button "Lunch" | visible control ≥40px min edge + accessible name (or hidden) | 540×48 name=true | pass |
+| nutrition | button "Dinner" | visible control ≥40px min edge + accessible name (or hidden) | 540×48 name=true | pass |
+| nutrition | button "Snacks" | visible control ≥40px min edge + accessible name (or hidden) | 540×48 name=true | pass |
 | nutrition | input "Search roti, karahi, oats…" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
 | nutrition | button "Scan with camera" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | nutrition | div[role=button] "5/8 glasses" | visible control ≥40px min edge + accessible name (or hidden) | 73×27 name=true | pass |
@@ -652,7 +652,7 @@
 | onboarding | button "Prefer not to sayAverage of both formulas — labelled as an estimate" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
 | onboarding | button "Continue" | visible control ≥40px min edge + accessible name (or hidden) | 1072×44 name=true | pass |
 | photos | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | hidden | pass |
-| plan-import | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 45×44 name=true | pass |
+| plan-import | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | plan-import | button "Back to Programs" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | profiles | button "Close" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | profiles | div[role=button] "MMy ProfileTap to switchDelete" | visible control ≥40px min edge + accessible name (or hidden) | 1087×86 name=true | pass |
@@ -663,24 +663,24 @@
 | progress | select "Barbell Bench PressOverhead PressIncline Dumbbell PressDeadliftBarbell RowLat Pu" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 21 Nov9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 23 Nov5555kg · 1h 3" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 23 Nov5555kg · 1h 1" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 28 Nov9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 30 Nov5555kg · 48m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 30 Nov5555kg · 1h 1" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 5 Dec9110kg" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 7 Dec5555kg · 1h 8m" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 7 Dec5555kg · 48m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 12 Dec9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 14 Dec5555kg · 1h ›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 14 Dec5555kg · 48m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 19 Dec9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 21 Dec5555kg · 1h 6" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 21 Dec5555kg · 49m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "+ Log" | visible control ≥40px min edge + accessible name (or hidden) | 35×27 name=true | pass |
 | progress | button "Progress photos" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | progress | click smoke "Progress photos" | responds without pageerror | ok | pass |
-| recovery | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 45×44 name=true | pass |
+| recovery | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | recovery | button "Check-in" | visible control ≥40px min edge + accessible name (or hidden) | 84×33 name=true | pass |
 | recovery | button "Debt" | visible control ≥40px min edge + accessible name (or hidden) | 59×33 name=true | pass |
 | recovery | div[role=button] "Edit" | visible control ≥40px min edge + accessible name (or hidden) | 25×27 name=true | pass |

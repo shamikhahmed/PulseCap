@@ -74,20 +74,20 @@ function _periodizationBlock(ws) {
     const d = w.date || '';
     return d >= localISO(weekStart) && d <= localISO(weekEnd);
   });
-  const phases = ['Accumulation', 'Intensification', 'Peak', 'Deload'];
-  const phase = phases[week - 1] || 'Deload';
+  const phases = ['Build', 'Push', 'Peak', 'Easy'];
+  const phase = phases[week - 1] || 'Easy';
   const labels = ['W1', 'W2', 'W3', 'W4'];
   return '<div  class="card-block">' +
     '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">' +
-    '<div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--c2);margin-bottom:4px">Training Block</div>' +
+    '<div><div style="font-size:11px;font-weight:700;color:var(--c2);margin-bottom:4px">Training block</div>' +
     '<div  class="row-title-16">Week ' + week + ' · ' + esc(phase) + '</div></div>' +
-    '<div style="font-size:11px;color:var(--txt3);text-align:right">4-week mesocycle<br><span style="font-weight:700;color:var(--c1)">' + weekWs.length + ' sessions</span></div></div>' +
-    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">' +
+    '<div style="font-size:11px;color:var(--txt3);text-align:right">4-week block<br><span style="font-weight:700;color:var(--c1)">' + weekWs.length + ' sessions</span></div></div>' +
+    '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">' +
     labels.map(function(l, i) {
       const on = i + 1 === week;
       return '<div style="text-align:center;padding:10px 6px;border-radius:12px;border:1.5px solid ' + (on ? 'var(--accent)' : 'var(--border)') + ';background:' + (on ? 'var(--accent)' : 'var(--bg4)') + '">' +
         '<div style="font-size:12px;font-weight:800;color:' + (on ? 'var(--on-accent)' : 'var(--txt3)') + '">' + l + '</div>' +
-        '<div style="font-size:11px;color:' + (on ? 'var(--on-accent)' : 'var(--txt3)') + ';margin-top:4px;text-transform:uppercase;opacity:' + (on ? '0.88' : '1') + '">' + esc(phases[i]) + '</div></div>';
+        '<div style="font-size:11px;color:' + (on ? 'var(--on-accent)' : 'var(--txt3)') + ';margin-top:4px;opacity:' + (on ? '0.88' : '1') + '">' + esc(phases[i]) + '</div></div>';
     }).join('') +
     '</div></div>';
 }

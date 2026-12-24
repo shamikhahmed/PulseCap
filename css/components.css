@@ -329,11 +329,6 @@ select.field{padding-right:36px;cursor:pointer;}
   box-shadow:var(--ds2);
 }
 [data-theme="arctic"] .readiness-card{background:var(--pc-ffffff);box-shadow:0 2px 16px rgba(0,0,0,0.08);}
-.readiness-card::before{
-  content:'';position:absolute;top:-80px;right:-80px;
-  width:240px;height:240px;border-radius:50%;
-  background:var(--grad);opacity:0.06;pointer-events:none;
-}
 .readiness-card::after{
   content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse 70% 60% at 5% 110%,rgba(var(--c1-rgb),0.08),transparent 60%);
@@ -351,7 +346,7 @@ select.field{padding-right:36px;cursor:pointer;}
   display:inline-flex;align-items:center;gap:6px;
   font-size:12px;font-weight:700;
   padding:4px 12px;border-radius:20px;
-  margin-top:8px;letter-spacing:0.02em;
+  margin-top:12px;letter-spacing:0;
 }
 .rl-peak{background:rgba(var(--c3-rgb),0.14);color:var(--success-text,var(--c3));border:1px solid rgba(var(--c3-rgb),0.25);}
 .rl-ready{background:rgba(var(--c1-rgb),0.12);color:var(--c1);border:1px solid rgba(var(--c1-rgb),0.22);}
@@ -925,12 +920,15 @@ input[type="range"]::-webkit-slider-thumb {
 
 /* ── P4 module contract ── */
 .mod-lede {
-  padding: 12px 16px 0;
-  font-size: 12px;
-  color: var(--txt3);
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--txt2);
   line-height: 1.45;
   margin: 0;
 }
+.pad-16 > .mod-lede, .screen-pad > .mod-lede { padding: 0 0 14px; }
+.eq-envs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.rec-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .mod-section-label {
   font-size: 11px;
   font-weight: 700;

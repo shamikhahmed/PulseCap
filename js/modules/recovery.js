@@ -55,18 +55,7 @@ function _readinessSummary(score, rl) {
     '<div  class="flex-1">' +
     '<div class="body-14">'+esc(checked ? ReadinessEngine.message(score) : 'Fill in the check-in below for a better read on today.')+'</div>' +
     '</div></div>' +
-    '<div class="readiness-metrics">' +
-    _rm('bed','Sleep') + _rm('dumbbell','Soreness') + _rm('heart','Stress') + _rm('sun','Energy') +
-    '</div></div>';
-}
-
-function _rm(iconName, label) {
-  const r = S.g('recovery') || {};
-  const vals = { Sleep:r.sleep||'—', Soreness:r.soreness||'—', Stress:r.stress||'—', Energy:r.energy||'—' };
-  return '<div class="readiness-metric">' +
-    '<div class="readiness-metric-v" style="display:flex;align-items:center;justify-content:center;gap:4px">' +
-    icon(iconName, 16) + ' ' + vals[label] + '</div>' +
-    '<div class="readiness-metric-l">'+esc(label)+'</div></div>';
+    '</div>';
 }
 
 function _checkInForm(rec) {
@@ -95,7 +84,7 @@ function _checkInForm(rec) {
       '</div></div>';
   }).join('');
 
-  window._recTmp = { sleep: rec.sleep||7.5, soreness: rec.soreness||3, stress: rec.stress||4, energy: rec.energy||7, hydration: rec.hydration||2.5 };
+  window._recTmp = { sleep: rec.sleep ?? 7.5, soreness: rec.soreness ?? 3, stress: rec.stress ?? 4, energy: rec.energy ?? 7, hydration: rec.hydration ?? 2.5 };
   return sh('Daily Check-In') +
     '<div  class="pad-x-16">' +
     slidersHTML +
@@ -106,21 +95,21 @@ function _checkInForm(rec) {
 function _loggedView(rec) {
   return sh('Today\'s Check-In', 'Edit', 'resetRecovery()') +
     '<div class="card card-solid">' +
-    '<div style="display:flex;flex-wrap:wrap;gap:16px">' +
-    _recStat('bed', rec.sleep||'—', 'hrs sleep') +
-    _recStat('dumbbell', rec.soreness||'—', '/10 sore') +
-    _recStat('heart', rec.stress||'—', '/10 stress') +
-    _recStat('sun', rec.energy||'—', '/10 energy') +
-    _recStat('leaf', rec.hydration||'—', 'L hydration') +
+    '<div class="rec-stats">' +
+    _recStat('bed', rec.sleep ?? '—', 'hrs sleep') +
+    _recStat('dumbbell', rec.soreness ?? '—', '/10 sore') +
+    _recStat('heart', rec.stress ?? '—', '/10 stress') +
+    _recStat('sun', rec.energy ?? '—', '/10 energy') +
+    _recStat('leaf', rec.hydration ?? '—', 'L water') +
     '</div>' +
     '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">' +
-    '<div  class="muted-13">Breakdown:</div>' +
+    '<div class="muted-13">What this means</div>' +
     '<div style="font-size:14px;color:var(--txt2);margin-top:4px;line-height:1.6">'+esc(_recoveryBreakdown(rec))+'</div>' +
     '</div></div>';
 }
 
 function _recStat(iconName, val, label) {
-  return '<div style="text-align:center;flex:1;min-width:60px">' +
+  return '<div style="text-align:center">' +
     '<div style="display:flex;justify-content:center;color:var(--c1);margin-bottom:4px">'+icon(iconName, 22)+'</div>' +
     '<div style="font-size:20px;font-weight:800;color:var(--c1)">'+esc(String(val))+'</div>' +
     '<div  class="muted-10">'+esc(label)+'</div>' +
@@ -129,19 +118,19 @@ function _recStat(iconName, val, label) {
 
 function _recoveryBreakdown(rec) {
   const parts = [];
-  if ((rec.sleep||7.5) < 6) parts.push('Sleep is limiting recovery — aim for 8+ hrs tonight');
-  else if ((rec.sleep||7.5) >= 8) parts.push('Sleep quality is excellent');
-  if ((rec.soreness||3) >= 7) parts.push('High muscle soreness — consider reducing intensity');
-  if ((rec.energy||7) >= 8) parts.push('Energy levels are high');
-  else if ((rec.energy||7) < 5) parts.push('Low energy — ensure adequate nutrition and rest');
-  if ((rec.hydration||2.5) < 1.5) parts.push('Hydration is low — drink more water throughout the day');
+  if ((rec.sleep ?? 7.5) < 6) parts.push('A short night. Aim for at least 7 hours tonight');
+  else if ((rec.sleep ?? 7.5) >= 8) parts.push('You slept long enough');
+  if ((rec.soreness ?? 3) >= 7) parts.push('High muscle soreness — consider reducing intensity');
+  if ((rec.energy ?? 7) >= 8) parts.push('Energy levels are high');
+  else if ((rec.energy ?? 7) < 5) parts.push('Low energy — ensure adequate nutrition and rest');
+  if ((rec.hydration ?? 2.5) < 1.5) parts.push('Hydration is low — drink more water throughout the day');
   return parts.length ? parts.join('. ') + '.' : 'Recovery metrics look balanced. Train as planned.';
 }
 
 function _sleepInsights() {
   const ws = S.g('workouts') || [];
   const recs = S.g('recovery') ? [S.g('recovery')] : [];
-  const avgSleep = recs.reduce ? (recs.reduce((a,r)=>a+(r.sleep||7.5),0)/Math.max(recs.length,1)).toFixed(1) : '7.5';
+  const avgSleep = recs.reduce ? (recs.reduce((a,r)=>a+(r.sleep ?? 7.5),0)/Math.max(recs.length,1)).toFixed(1) : '7.5';
   return sh('Sleep Insights') +
     '<div class="card card-solid">' +
     '<div style="font-size:28px;font-weight:900;color:var(--c1)">'+avgSleep+'<span style="font-size:14px;color:var(--txt3);font-weight:500"> hrs avg</span></div>' +
@@ -181,41 +170,35 @@ function _recoveryHistoryChart() {
   const hist = S.g('recoveryHistory') || [];
   if (hist.length < 2) return '';
   const last7 = hist.slice(-7);
-  const scores = last7.map(h => {
-    const sleepScore = Math.min(100, ((h.sleep||7.5)/9)*100);
-    const energyScore = ((h.energy||7)/10)*100;
-    const soreness = 100 - ((h.soreness||3)/10)*100;
-    return Math.round((sleepScore + energyScore + soreness) / 3);
-  });
-  const maxS = Math.max(...scores, 1);
+  const scores = last7.map(h => Math.max(0, Math.min(100, Math.round(ReadinessEngine.fromCheckIn(h)))));
   const days = last7.map(h => {
-    const d = new Date(h.date);
+    const d = new Date(String(h.date).slice(0, 10) + 'T12:00');
     return ['S','M','T','W','T','F','S'][d.getDay()];
   });
   return sh('Last 7 Days') +
     '<div  class="pad-x-16-b">' +
-    '<div style="display:flex;align-items:flex-end;gap:8px;height:60px;margin-bottom:8px">' +
+    '<div style="display:flex;align-items:flex-end;gap:8px;height:88px;margin-bottom:12px">' +
     scores.map((s,i) => {
-      const h = Math.max(4, Math.round((s/maxS)*56));
+      const h = Math.max(4, Math.round((s/100)*64));
       const color = s >= 70 ? 'var(--c3)' : s >= 50 ? 'var(--c5)' : 'var(--c4)';
       return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">' +
-        '<div style="width:100%;height:'+h+'px;background:'+color+';border-radius:4px 4px 0 0"></div>' +
+        '<div style="width:100%;height:'+h+'px;background:'+color+';border-radius:6px"></div>' +
         '<div class="muted-9">'+days[i]+'</div>' +
         '</div>';
     }).join('') +
     '</div>' +
-    '<div  class="muted-12">Average readiness: <span style="color:var(--txt);font-weight:700">'+Math.round(scores.reduce((a,s)=>a+s,0)/scores.length)+'</span></div>' +
+    '<div  class="muted-12">Average of these check-ins: <span style="color:var(--txt);font-weight:700">'+Math.round(scores.reduce((a,s)=>a+s,0)/scores.length)+'</span></div>' +
     '</div>';
 }
 
 window.saveRecovery = function() {
   const tmp = window._recTmp || {};
   const recData = {
-    sleep: tmp.sleep || 7.5,
-    soreness: tmp.soreness || 3,
-    stress: tmp.stress || 4,
-    energy: tmp.energy || 7,
-    hydration: tmp.hydration || 2.5,
+    sleep: tmp.sleep ?? 7.5,
+    soreness: tmp.soreness ?? 3,
+    stress: tmp.stress ?? 4,
+    energy: tmp.energy ?? 7,
+    hydration: tmp.hydration ?? 2.5,
     date: today()
   };
   S.set('recovery', recData);
