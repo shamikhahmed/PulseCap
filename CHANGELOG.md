@@ -1,3 +1,25 @@
+## [6.47.0] — 2026-12-24 · One object per app
+
+- New splash and welcome screens built around a 20 kg plate, modelled and rendered for this app in Blender.
+- Today opens with the plate beside your session.
+- Checked at phone, short phone, tablet and computer sizes, in light and dark.
+- Deload is one light week again. It used to repeat every week after week 4 and cut your weights by 10% each session.
+- Injury filter: it now checks the real joint load of every lift. With a sore rotator cuff, bench press and overhead press are now left out.
+- Shoulder dislocation starts with "Go to emergency care now".
+- 5/3/1 training max is about 90% of your one-rep max, not 98%. If you entered weights before, open the weight setup and save it again.
+- Starting Strength uses 3 sets of 5, and deadlift goes up 5 kg in both beginner programs.
+- No calorie cut is suggested for under-18s or people who are underweight.
+- With no effort score logged, weights still go up a little when you finish every set.
+- Rest days no longer count as training days in a row, so "deload" tips appear only when you really trained 5 days running.
+- With no check-in, the app says "No check-in yet (estimate)". It no longer claims to read HRV.
+- Clearer supplement, sleep and water notes, with safety warnings for ashwagandha and vitamin K. Study references in Rehab are corrected.
+- "Last" weights show the right number in pounds. Your own calorie targets now show on the Nutrition page.
+
+## [Unreleased] — 2026-12-24
+
+- The paper background fills the whole screen. It used to stop below the last card.
+- "Readiness: Ready" is dark enough to read in the light theme.
+
 ## Motion craft — 2026-11-26
 
 - Motion contract: re-synced `capricorn-core.css` + `capricorn-motion.js` from `capricorn-tooling/shared/design-system` (tokens `--cap-dur-*`, splash, view transitions). App shells keep `data-cap-app="1"` instant reveals (no marketing scrub). See `docs/MOTION.md`.

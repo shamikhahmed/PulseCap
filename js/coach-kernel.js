@@ -20,7 +20,7 @@ const AutoregEngine = {
         if (r >= 5 && r <= 10) rpes.push(r);
       });
     }
-    if (!rpes.length) return { deltaKg: 0, reason: 'No RPE logged yet — add RPE after hard sets.' };
+    if (!rpes.length) return { deltaKg: null, reason: 'No RPE logged yet — add RPE after hard sets.' };
     const avg = rpes.reduce(function(a, b) { return a + b; }, 0) / rpes.length;
     if (avg >= 9.5) return { deltaKg: -2.5, reason: 'Recent RPE ~' + avg.toFixed(1) + ' — cut 2.5kg and own the reps.' };
     if (avg >= 8.5) return { deltaKg: 0, reason: 'Recent RPE ~' + avg.toFixed(1) + ' — hold weight, chase clean reps.' };
@@ -153,13 +153,21 @@ const MesocycleEngine = {
     S.set('mesocycle', m);
     return m;
   },
-  weekIndex: function() {
+  /* The block repeats: week 4 (deload) is followed by week 1 again. */
+  _weekOn: function(iso) {
     const m = this.ensure();
-    const start = new Date(m.start + 'T12:00:00');
-    const now = new Date();
-    const days = Math.floor((now - start) / 86400000);
-    const w = Math.floor(days / 7) + 1;
-    return Math.min(Math.max(w, 1), m.weeks || 4);
+    const days = Math.round((new Date(iso + 'T12:00:00') - new Date(m.start + 'T12:00:00')) / 86400000);
+    return (Math.max(0, Math.floor(days / 7)) % (m.weeks || 4)) + 1;
+  },
+  weekIndex: function() {
+    return this._weekOn(typeof localISO === 'function' ? localISO() : new Date().toISOString().slice(0, 10));
+  },
+  /* Was this past date inside a deload week? Works on old logs: nothing extra is stored. */
+  isDeloadOn: function(date) {
+    const iso = String(date || '').slice(0, 10);
+    const m = this.ensure();
+    if (!iso || iso < m.start) return false;
+    return this._weekOn(iso) === (m.deloadWeek || 4);
   },
   isDeload: function() {
     const m = this.ensure();
@@ -423,8 +431,11 @@ const CoachTips = {
     }
     const d = String(dateIso || (typeof today === 'function' ? today() : '')).replace(/-/g, '');
     const idx = (parseInt(d.slice(-3), 10) || 0) % pool.length;
-    const cal = Math.round(user.calorieTarget || 0);
-    const prot = Math.round(user.proteinTarget || 0);
+    /* Same numbers as Fuel and Settings: worked out from the profile unless the user pinned their own. */
+    const n = !user.macrosPinned && typeof NutritionMath !== 'undefined' && NutritionMath.fromUser && user.weight
+      ? NutritionMath.fromUser(user) : null;
+    const cal = Math.round((n && n.calories) || user.calorieTarget || 0);
+    const prot = Math.round((n && n.protein) || user.proteinTarget || 0);
     return pool[idx]
       .replace('{cal}', cal ? cal.toLocaleString('en-GB') : 'your target')
       .replace('{prot}', prot ? String(prot) : 'enough');

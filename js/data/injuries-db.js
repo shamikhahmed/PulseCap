@@ -71,26 +71,26 @@ window.InjuriesDB = {
   ],
 
   injuries: [
-    { id: 'left_shoulder', name: 'Left Shoulder', joint: 'shoulder', avoid: ['Overhead Press','Upright Row','Behind Neck Press'], modify: 'Reduce pressing volume. Favor neutral-grip movements.' },
-    { id: 'right_shoulder', name: 'Right Shoulder', joint: 'shoulder', avoid: ['Overhead Press','Upright Row'], modify: 'Use cables and dumbbells. Avoid extreme ROM.' },
-    { id: 'lower_back', name: 'Lower Back', joint: 'spine', avoid: ['Deadlift','Good Morning','Back Squat'], modify: 'Swap for leg press, RDL with light load, McGill core work.' },
+    { id: 'left_shoulder', name: 'Left Shoulder', joint: 'shoulder', avoid: ['Overhead Press','Upright Row','Behind Neck Press','Behind Head Press','Snatch','Dips'], ok: ['Neutral Grip'], modify: 'Reduce pressing volume. Favor neutral-grip movements.' },
+    { id: 'right_shoulder', name: 'Right Shoulder', joint: 'shoulder', avoid: ['Overhead Press','Upright Row','Snatch','Dips'], modify: 'Use cables and dumbbells. Avoid extreme ROM.' },
+    { id: 'lower_back', name: 'Lower Back', joint: 'spine', avoid: ['Deadlift','Good Morning','Back Squat','Sit-Up'], modify: 'Swap for leg press and McGill core work. Bring hinging back slowly, once it is pain-free.' },
     { id: 'upper_back', name: 'Upper Back / Traps', joint: 'spine', avoid: ['Heavy Shrugs','Barbell Row'], modify: 'Light rows, face pulls, mobility work.' },
-    { id: 'left_knee', name: 'Left Knee', joint: 'knee', avoid: ['Back Squat','Walking Lunge','Box Jump'], modify: 'Leg press, RDL, step-ups with control.' },
+    { id: 'left_knee', name: 'Left Knee', joint: 'knee', avoid: ['Back Squat','Walking Lunge','Box Jump'], ok: ['Leg Press','Step-Up'], modify: 'Leg press, RDL, step-ups with control.' },
     { id: 'right_knee', name: 'Right Knee', joint: 'knee', avoid: ['Back Squat','Bulgarian Split Squat'], modify: 'Reduce knee flexion depth. Strengthen VMO.' },
-    { id: 'left_elbow', name: 'Left Elbow', joint: 'elbow', avoid: ['Skull Crusher','Close-Grip Bench'], modify: 'Neutral grip pressing. Avoid full extension under load.' },
+    { id: 'left_elbow', name: 'Left Elbow', joint: 'elbow', avoid: ['Skull Crusher','Skull Press','Close-Grip Bench Press'], modify: 'Neutral grip pressing. Avoid full extension under load.' },
     { id: 'right_elbow', name: 'Right Elbow', joint: 'elbow', avoid: ['Skull Crusher','Preacher Curl heavy'], modify: 'Hammer curls, cables, reduce direct tricep work.' },
     { id: 'left_wrist', name: 'Left Wrist', joint: 'wrist', avoid: ['Barbell Curl','Front Squat'], modify: 'Use straps, dumbbells, neutral grips.' },
-    { id: 'right_wrist', name: 'Right Wrist', joint: 'wrist', avoid: ['Barbell Curl','Push-Ups on flat hand'], modify: 'Push-up handles, neutral grip pressing.' },
-    { id: 'neck', name: 'Neck', joint: 'neck', avoid: ['Heavy Shrugs','Behind Neck Press'], modify: 'Avoid loaded cervical flexion. Light mobility only.' },
-    { id: 'left_hip', name: 'Left Hip', joint: 'hip', avoid: ['Sumo Deadlift','Deep Squat'], modify: 'Box squats, hip thrusts, banded mobility.' },
+    { id: 'right_wrist', name: 'Right Wrist', joint: 'wrist', avoid: ['Barbell Curl','Push-Ups'], modify: 'Push-up handles, neutral grip pressing.' },
+    { id: 'neck', name: 'Neck', joint: 'neck', avoid: ['Heavy Shrugs','Behind Neck','Behind Head Press'], modify: 'Avoid loaded cervical flexion. Light mobility only.' },
+    { id: 'left_hip', name: 'Left Hip', joint: 'hip', avoid: ['Sumo Deadlift','Deep Squat'], ok: ['Box Squat','Hip Thrust'], modify: 'Box squats, hip thrusts, banded mobility.' },
     { id: 'right_hip', name: 'Right Hip', joint: 'hip', avoid: ['Sumo Deadlift','Deep Lunge'], modify: 'Single-leg work with limited depth.' },
-    { id: 'left_ankle', name: 'Left Ankle', joint: 'ankle', avoid: ['Box Jump','Running sprints'], modify: 'Low-impact cardio. Calf raises controlled.' },
-    { id: 'right_ankle', name: 'Right Ankle', joint: 'ankle', avoid: ['Box Jump','Jump Rope'], modify: 'Bike or rower for cardio.' },
-    { id: 'rotator_cuff', name: 'Rotator Cuff', joint: 'shoulder', avoid: ['Upright Row','Heavy Bench'], modify: 'Face pulls, external rotation, light pressing.' },
+    { id: 'left_ankle', name: 'Left Ankle', joint: 'ankle', avoid: ['Box Jump','Jump','Jumping Jacks','Running','Sprints'], ok: ['Calf Raise'], modify: 'Low-impact cardio. Calf raises controlled.' },
+    { id: 'right_ankle', name: 'Right Ankle', joint: 'ankle', avoid: ['Box Jump','Jump','Jumping Jacks','Running','Sprints'], modify: 'Bike or rower for cardio.' },
+    { id: 'rotator_cuff', name: 'Rotator Cuff', joint: 'shoulder', avoid: ['Upright Row','Bench Press','Overhead Press','Snatch','Dips'], modify: 'Face pulls, external rotation, light pressing.' },
     { id: 'herniated_disc', name: 'Herniated Disc / Sciatica', joint: 'spine', avoid: ['Deadlift','Good Morning','Sit-Up'], modify: 'See rehab protocols. McGill Big 3. Avoid flexion under load.' },
-    { id: 'plantar_fasciitis', name: 'Plantar Fasciitis', joint: 'ankle', avoid: ['Running','Jump Rope'], modify: 'Calf stretching, rolling, low-impact cardio.' },
+    { id: 'plantar_fasciitis', name: 'Plantar Fasciitis', joint: 'ankle', avoid: ['Running','Sprints','Jump','Jumping Jacks'], modify: 'Calf stretching, rolling, low-impact cardio.' },
     { id: 'tennis_elbow', name: 'Tennis Elbow (Lateral)', joint: 'elbow', avoid: ['Reverse Curl heavy','Pull-Ups'], modify: 'Eccentric wrist extension rehab. Reduce grip-intensive work.' },
-    { id: 'runners_knee', name: "Runner's Knee", joint: 'knee', avoid: ['Running downhill','Deep lunges'], modify: 'Strengthen quads and glutes. Reduce running volume.' }
+    { id: 'runners_knee', name: "Runner's Knee", joint: 'knee', avoid: ['Running','Lunges'], modify: 'Strengthen quads and glutes. Reduce running volume.' }
   ],
 
   byId(id) { return this.injuries.find(i => i.id === id); },
@@ -131,6 +131,21 @@ window.InjuriesDB = {
     return { shouldRest, suggestedRestDays: maxRest, messages, count: list.filter(i => typeof i === 'object' && !i.recovered).length };
   },
 
+  /* "Heavy Shrugs" -> ['shrug'], "Push-Ups" -> ['pushup']: compare lift names word by word. */
+  _words(s) {
+    return String(s || '').toLowerCase()
+      .replace(/\b(push|pull|sit|chin|step)[- ]?ups?\b/g, '$1up')
+      .replace(/[^a-z0-9]+/g, ' ').split(' ')
+      .filter(w => w && !/^(heavy|any|all|the)$/.test(w))
+      .map(w => w.replace(/(ch|sh|ss|x)es$/, '$1').replace(/([^s])s$/, '$1'));
+  },
+  /* Every word of the avoid entry must be in the lift name, not just its first one. */
+  nameMatches(exName, avoid) {
+    const have = this._words(exName);
+    const want = this._words(avoid);
+    return want.length > 0 && want.every(w => have.includes(w));
+  },
+
   shouldAvoidExercise(exName) {
     const flags = this.flags();
     const ex = (typeof ExDB !== 'undefined' && ExDB.byName) ? ExDB.byName(exName) : null;
@@ -138,13 +153,16 @@ window.InjuriesDB = {
       const f = flags[i];
       const db = this.resolve(f.raw) || { joint: f.joint, avoid: [], modify: 'Reduce load on this joint. Stop on sharp pain.', name: f.joint };
       const sev = f.severity || 2;
-      if (sev >= 2 && db.avoid && db.avoid.some(a => exName.toLowerCase().includes(a.toLowerCase().split(' ')[0]))) {
+      /* Lifts the advice itself suggests stay open for a moderate injury, unless they load the joint hard. */
+      const load = (ex && ex.joint && ex.joint[f.joint]) || 0;
+      if (sev === 2 && load <= 2 && (db.ok || []).some(a => this.nameMatches(exName, a))) continue;
+      if (sev >= 2 && db.avoid && db.avoid.some(a => this.nameMatches(exName, a))) {
         return { avoid: true, reason: db.modify, injury: db.name || f.joint };
       }
       if (sev >= 2 && ex && ex.joint) {
         const joint = f.joint;
         const stress = ex.joint[joint] || 0;
-        if (stress >= 3 || (sev >= 3 && stress >= 2)) {
+        if (stress >= 2) {
           return { avoid: true, reason: db.modify || ('High ' + joint + ' stress'), injury: db.name || f.joint };
         }
       }

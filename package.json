@@ -1,6 +1,6 @@
 {
   "name": "pulsecap",
-  "version": "6.46.12",
+  "version": "6.47.0",
   "private": true,
   "scripts": {
     "test": "playwright test",

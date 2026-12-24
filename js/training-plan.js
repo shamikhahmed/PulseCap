@@ -249,6 +249,13 @@ const TrainingPlanEngine = {
             swaps.push(resolved);
           } else if (ex.skipOk) {
             return;
+          } else if (typeof SplitEngine !== 'undefined' && SplitEngine.resolveExercise) {
+            /* No listed alternative is safe either: look in the whole library. */
+            const lib = SplitEngine.resolveExercise(canon ? canon.n : ex.name);
+            if (lib.swapped && lib.name) {
+              resolved = { name: lib.name, swapped: true, reason: reason };
+              swaps.push(resolved);
+            }
           }
         }
       }
@@ -529,6 +536,11 @@ window.CoachProvider = {
   MesocycleEngine.isDeload = function() {
     if (TrainingPlanEngine.hasActive()) return TrainingPlanEngine.isDeload();
     return _deload();
+  };
+  const _deloadOn = MesocycleEngine.isDeloadOn.bind(MesocycleEngine);
+  MesocycleEngine.isDeloadOn = function(date) {
+    if (TrainingPlanEngine.hasActive()) return TrainingPlanEngine.isDeload(String(date || '').slice(0, 10));
+    return _deloadOn(date);
   };
   MesocycleEngine.summary = function() {
     if (TrainingPlanEngine.hasActive()) {

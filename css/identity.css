@@ -245,7 +245,7 @@ h1, .topbar-title, .sh-t, .ob-title, .splash-word {
 
 #view > .screen:has(.row-title)::before {
   content: "";
-  position: absolute;
+  position: fixed; /* the paper fills the screen, not just as far as the cards reach */
   inset: 0;
   pointer-events: none;
   z-index: 0;
@@ -566,3 +566,6 @@ h1, .topbar-title, .sh-t, .ob-title, .splash-word {
 @media (prefers-reduced-motion: reduce) {
   .today-main > div { animation: none; }
 }
+
+/* 4.4 to 1 on its own tint; darker words pass. */
+[data-theme="light"] .readiness-label.rl-ready { color: #9A3F00; }

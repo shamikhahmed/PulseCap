@@ -200,6 +200,8 @@
     .no-scroll::-webkit-scrollbar { display: none; }
     .no-scroll { scrollbar-width: none; }
   </style>
+<link rel="preload" as="image" href="assets/welcome.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/cap-poster.css">
 </head>
 <body data-cap-app="1">
 <div class="cap-scroll-progress" aria-hidden="true"></div>
@@ -220,30 +222,11 @@ window.addEventListener('offline', updateOfflineBanner);
 updateOfflineBanner();
 window.updateOfflineBanner = updateOfflineBanner;
 </script>
-  <div id="boot-splash" class="clipboard-splash" role="status" aria-label="PulseCap" aria-hidden="true">
-    <div class="clipboard-board">
-      <div class="clipboard-clip" aria-hidden="true"></div>
-      <div class="clipboard-paper">
-        <div class="clipboard-chalk" aria-hidden="true">
-          <span class="clipboard-chalk__mark clipboard-chalk__mark--1"></span>
-          <span class="clipboard-chalk__mark clipboard-chalk__mark--2"></span>
-          <span class="clipboard-chalk__mark clipboard-chalk__mark--3"></span>
-        </div>
-        <svg class="clipboard-pulse" width="120" height="48" viewBox="0 0 120 48" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="clipboard-pulse-grad" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FF7A1A"/>
-              <stop offset="55%" stop-color="#E86A0E"/>
-              <stop offset="100%" stop-color="#FF9F0A"/>
-            </linearGradient>
-          </defs>
-          <path class="clipboard-pulse__line" d="M4 24 H28 L38 14 L52 34 L66 10 L80 24 H116" stroke="url(#clipboard-pulse-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle class="clipboard-pulse__dot" cx="60" cy="24" r="4" fill="currentColor"/>
-        </svg>
-        <div class="splash-word">PulseCap</div>
-        <div class="splash-tag">Today’s session — log fast, stay honest.</div>
-        <div class="splash-skip-hint">Tap to continue</div>
-      </div>
+  <div id="boot-splash" role="status" aria-label="PulseCap" aria-hidden="true" class="cap-poster cap-poster--fixed cap-poster--splash">
+    <img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440">
+    <div class="cap-poster__copy">
+      <p class="cap-poster__line">PulseCap</p>
+      <p class="cap-poster__sub">Today’s session</p>
     </div>
   </div>
   <div id="app-shell" class="app-shell">
@@ -439,7 +422,7 @@ window.updateOfflineBanner = updateOfflineBanner;
       }, 1200);
     })();
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js?v=64612').then(function(reg) {
+      navigator.serviceWorker.register('sw.js?v=64613').then(function(reg) {
         var updateReloadRequested = false;
         reg.update();
         function showUpdate() {

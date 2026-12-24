@@ -5,7 +5,7 @@
 const DailyDecision = {
   decide() {
     const readiness = typeof ReadinessEngine !== 'undefined' ? ReadinessEngine.score() : 70;
-    const streak = typeof StreakEngine !== 'undefined' ? StreakEngine.get() : 0;
+    const streak = typeof StreakEngine !== 'undefined' ? StreakEngine.trainingRun() : 0;
 
     const injury = typeof InjuriesDB !== 'undefined' ? InjuriesDB.assessActive() : { shouldRest: false, messages: [] };
     if (injury.shouldRest) {
@@ -61,7 +61,7 @@ const DailyDecision = {
     if (streak >= 21) {
       return {
         decision: 'deload', title: 'Ease Off', ic: 'trendDown', tint: 'c5', color: 'var(--caution)',
-        reason: 'Long training streak (' + streak + ' days). Back off volume so you come back stronger.',
+        reason: 'You have trained ' + streak + ' days in a row. Back off volume so you come back stronger.',
         actions: ['Same lifts', 'Half the volume', '60-70% usual load'],
         confidence: 82
       };

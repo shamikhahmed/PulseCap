@@ -42,7 +42,7 @@ function _pushPullLine(ws) {
 
 function _monthlyReport(ws, prs, bodyStats) {
   const now = new Date();
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
+  const monthStart = localISO(new Date(now.getFullYear(), now.getMonth(), 1));
   const monthWs = ws.filter(w => (w.date || '') >= monthStart);
   const monthVol = monthWs.reduce((a, w) => a + (w.totalVol || 0), 0);
   const monthPRs = prs.filter(p => (p.date || '') >= monthStart).length;
@@ -220,7 +220,7 @@ function _renderStrengthChart(ws, exName) {
     var trendColor = pctChange >= 0 ? 'var(--success-text)' : 'var(--danger)';
     var arrow = pctChange >= 0 ? '↑' : '↓';
     trendHTML = '<div style="position:absolute;top:'+padT+'px;right:'+padR+'px;font-size:11px;font-weight:700;color:'+trendColor+'">' +
-      arrow + ' ' + Math.abs(pctChange) + '% this month</div>';
+      (pctChange === 0 ? 'No change' : arrow + ' ' + Math.abs(pctChange) + '%') + ' over last ' + pts.length + ' sessions</div>';
   } else {
     trendHTML = '<div style="position:absolute;top:'+padT+'px;right:'+padR+'px;font-size:11px;color:var(--txt3)">No trend yet</div>';
   }

@@ -7,7 +7,17 @@ reg('nutrition', function() {
   const water = S.g('water') || [];
   const userSupps = S.g('supplements') || [];
   const logs = S.g('supplementLogs') || [];
-  const n = (typeof NutritionMath !== 'undefined' && NutritionMath.fromUser) ? NutritionMath.fromUser(user) : null;
+  let n = (typeof NutritionMath !== 'undefined' && NutritionMath.fromUser) ? NutritionMath.fromUser(user) : null;
+  /* Targets typed in Settings win over the formula. */
+  if (n && user.macrosPinned) {
+    n = Object.assign({}, n, {
+      calories: user.calorieTarget || n.calories,
+      protein: user.proteinTarget || n.protein,
+      carbs: user.carbTarget || n.carbs,
+      fat: user.fatTarget || n.fat,
+      line: 'Your own targets, set in Settings.'
+    });
+  }
 
   const todayCals = meals.filter(m=>m.date===today()).reduce((a,m)=>a+(m.calories||0),0);
   const calTarget = n ? n.calories : (user.calorieTarget || BodyEngine.calorieTarget(user));

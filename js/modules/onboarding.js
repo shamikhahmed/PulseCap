@@ -6,33 +6,14 @@ const INTRO_SLIDES = [
   {
     mark: true,
     title: 'PulseCap',
-    sub: 'Run today’s session. Log in two taps. See honest progress — vs last time, on this device.',
-    bullets: [
-      'Offline gym logging. No account, no cloud, no ads.',
-      'Miss a day and the rotation waits — it does not skip you.',
-      'Smart Coach is rules on your phone, not an AI doctor.'
-    ]
+    line: 'Lift. Log it. Beat last time.',
+    sub: 'Two taps a set, even with no signal. Miss a day and your plan waits for you. No account, no ads.'
   }
 ];
 
 function _renderIntro(idx) {
   const slide = INTRO_SLIDES[Math.min(idx, INTRO_SLIDES.length - 1)];
-  /* Fill #view — 100dvh shifted when mobile chrome settled (CLS ~0.12). */
-  return '<div class="ob-screen" style="min-height:100%;display:flex;flex-direction:column;padding:calc(16px + var(--top-safe)) 24px calc(24px + var(--safe))">' +
-    '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-ghost btn-sm" onclick="introQuickStart()">Skip</button></div>' +
-    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center">' +
-    '<div style="width:88px;height:88px;border-radius:24px;margin:0 auto 24px;background:var(--grad);display:flex;align-items:center;justify-content:center">' +
-    '<svg width="48" height="48" viewBox="0 0 512 512" fill="none" aria-hidden="true"><path d="M96 256 H176 L208 208 L256 304 L304 176 L352 256 H416" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="256" r="18" fill="#fff"/></svg>' +
-    '</div>' +
-    '<div class="ob-title" style="font-size:28px">' + esc(slide.title) + '</div>' +
-    '<div class="ob-sub" style="max-width:320px;margin:8px auto 24px">' + esc(slide.sub) + '</div>' +
-    '<div style="text-align:left;max-width:340px;margin:0 auto">' +
-    slide.bullets.map(function(b) {
-      return '<div class="card" style="margin-bottom:8px;padding:12px 14px;font-size:14px;color:var(--txt)">' + esc(b) + '</div>';
-    }).join('') +
-    '</div></div>' +
-    '<button type="button" class="btn btn-primary" style="width:100%;max-width:320px;margin:0 auto" onclick="go(\'onboarding\',{resetScroll:true})">Get started</button>' +
-    '</div>';
+  return '<div class="cap-poster cap-poster--page"><img class="cap-poster__art" src="assets/welcome.webp" alt="" width="900" height="1440"><div class="cap-poster__copy"><p class="cap-poster__name">' + esc(slide.title) + '</p><h1 class="cap-poster__line">' + esc(slide.line) + '</h1><p class="cap-poster__sub">' + esc(slide.sub) + '</p><button type="button" class="cap-poster__go" onclick="go(\'onboarding\',{resetScroll:true})">Get started</button><button type="button" class="cap-poster__alt" onclick="introQuickStart()">Skip setup</button></div></div>';
 }
 
 window.introQuickStart = function() {

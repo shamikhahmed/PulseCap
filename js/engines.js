@@ -35,7 +35,8 @@ const ReadinessEngine = {
       const recentTraining = ws.filter(w => daysAgo(w.date) < 3).length;
       if (recentTraining >= 3) score -= 15;
       else if (recentTraining >= 2) score -= 5;
-      const streak = StreakEngine.get();
+      /* Days trained in a row, not the kept-the-plan streak (that counts rest days). */
+      const streak = StreakEngine.trainingRun();
       const r_check = S.g('recovery') || {};
       const recentSoreness = r_check.soreness || 3;
       if (streak >= 7 && recentSoreness >= 5) score -= 15;
@@ -53,6 +54,11 @@ const ReadinessEngine = {
       }
       return score;
     } catch(e) { return 70; }
+  },
+  /* True when the score rests on a real check-in, not on default values. */
+  hasCheckIn() {
+    const r = (typeof S !== 'undefined' && S.g('recovery')) || {};
+    return !!r.date && daysAgo(r.date) < 2;
   },
   display() {
     const ws = (typeof S !== 'undefined' && S.g) ? (S.g('workouts') || []) : [];
@@ -88,14 +94,14 @@ const ReadinessEngine = {
       alex: [
         score >= 85 ? 'Peak condition. No excuses — max weights today. Let\'s go.' : '',
         score >= 70 ? 'Enough sleep to grind. Weak is a choice. Not yours.' : '',
-        score >= 50 ? 'Moderate today. Still hit the gym. Pain is just data.' : '',
+        score >= 50 ? 'Moderate today. Train lighter. Sharp pain means stop.' : '',
         'Rest is strategic retreat. Come back stronger tomorrow.'
       ],
       maya: [
-        score >= 85 ? 'Recovery metrics are optimal. Your neuromuscular system is primed for high-intensity output.' : '',
-        score >= 70 ? 'Recovery data shows readiness for standard training. Execute the plan precisely.' : '',
-        score >= 50 ? 'Reduced HRV indicators suggest lowering intensity. Quality beats volume today.' : '',
-        'Physiological data supports active recovery. Mobility and sleep optimisation recommended.'
+        score >= 85 ? 'Your check-in looks good. A normal or hard session is fine.' : '',
+        score >= 70 ? 'Your check-in looks fine. Train as planned.' : '',
+        score >= 50 ? 'Your check-in points to a lighter day. Quality beats volume today.' : '',
+        'Your check-in points to rest: easy movement and sleep.'
       ],
       sam: [
         score >= 85 ? 'Oh yeah! You are FIRED UP today! Every single rep is going to count. Let\'s crush it!' : '',
@@ -154,6 +160,16 @@ const StreakEngine = {
         break;
       }
       return streak;
+    } catch(e) { return 0; }
+  },
+  /* Calendar days in a row with a logged workout, ending today or yesterday. */
+  trainingRun() {
+    try {
+      const done = new Set((S.g('workouts') || []).map(w => (w.date || '').slice(0, 10)));
+      const day = i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); return localISO(d); };
+      let i = done.has(day(0)) ? 0 : 1, run = 0;
+      while (done.has(day(i))) { run++; i++; }
+      return run;
     } catch(e) { return 0; }
   },
   MILESTONES: [7, 30, 100, 365],
@@ -424,8 +440,8 @@ if (typeof document !== 'undefined') {
    ENGINE — PROGRESSION
 ══════════════════════════════════════════════════════ */
 /* ── PROGRAM ENGINE — real progression for the strength programs ──
-   Stronglifts / Starting Strength: linear (+2.5kg on success, 10% deload
-   after 3 fails). 5/3/1: training-max percentage waves, TM bump each cycle.
+   Stronglifts / Starting Strength: linear (+2.5kg on success, deadlift +5kg,
+   10% deload after 3 fails). 5/3/1: training-max percentage waves, TM bump each cycle.
    State in S 'programState': { squat:{w,tm,fails,week}, bench:{...}, ... } */
 const ProgramEngine = {
   MODES: { stronglifts: 'linear', starting_strength: 'linear', str: 'linear', '531': '531' },
@@ -471,11 +487,12 @@ const ProgramEngine = {
     if (!keys.length) return true;
     return keys.some(function(k) { return st[k] && st[k].guessed; });
   },
+  /* w is a clean set of 5. Training max = 90% of the estimated 1RM = about 1.05 x that. */
   setWorking(key, kg) {
     const st = S.g('programState') || {};
     const w = this._round(parseFloat(kg) || 40);
-    if (!st[key]) st[key] = { w: w, tm: this._round(w * 1.15), fails: 0, week: 0 };
-    else { st[key].w = w; st[key].tm = this._round(Math.max(st[key].tm || 0, w * 1.15)); }
+    if (!st[key]) st[key] = { w: w, tm: this._round(w * 1.05), fails: 0, week: 0 };
+    else { st[key].w = w; st[key].tm = this._round(w * 1.05); }
     st[key].guessed = false;
     S.set('programState', st);
   },
@@ -488,10 +505,10 @@ const ProgramEngine = {
     const L = hit.L;
     if (mode === 'linear') {
       const isDL = hit.key === 'deadlift';
-      const count = isDL ? 1 : 5;
+      const count = isDL ? 1 : (S.g('user.split') === 'starting_strength' ? 3 : 5);
       const sets = [];
       for (let i = 0; i < count; i++) sets.push({ weight: L.w, reps: 5, done: false });
-      return { sets: sets, note: (isDL ? '1×5' : '5×5') + ' @ ' + L.w + 'kg · finish every rep and it goes up 2.5 next time' };
+      return { sets: sets, note: count + '×5 @ ' + L.w + 'kg · finish every rep and it goes up ' + (isDL ? 5 : 2.5) + ' next time' };
     }
     const wk = (L.week || 0) % 4;
     const sets = this.PCT[wk].map((p, i) => ({ weight: this._round(L.tm * p), reps: this.REPS[wk][i], done: false }));
@@ -510,7 +527,7 @@ const ProgramEngine = {
       const done = planned.filter(s => s.done);
       if (mode === 'linear') {
         if (planned.length && done.length >= planned.length) {
-          st[key].w = this._round(st[key].w + 2.5);
+          st[key].w = this._round(st[key].w + (key === 'deadlift' ? 5 : 2.5));
           st[key].fails = 0;
           msgs.push(ex.name + ' → ' + st[key].w + 'kg next time');
         } else if (done.length) {
@@ -596,9 +613,19 @@ const ProgEngine = {
   },
   suggest(name, goal) {
     const ws = S.g('workouts') || [];
+    const meso = typeof MesocycleEngine !== 'undefined' && MesocycleEngine.isDeload ? MesocycleEngine : null;
+    const deloadNow = !!(meso && meso.isDeload());
+    let deloadOnly = null;
     for (let i=ws.length-1; i>=0; i--) {
       const ex = (ws[i].exercises||[]).find(e=>this._same(e, name));
       if (ex && ex.sets && ex.sets.length) {
+        /* Deload sessions are light on purpose. Progress from the last normal one,
+           or each deload would cut the one before it. */
+        if (meso && meso.isDeloadOn && meso.isDeloadOn(ws[i].date)) {
+          if (deloadOnly === null) deloadOnly = ex.sets[0].weight || 0;
+          continue;
+        }
+        if (deloadNow) return round2(Math.max(0, (ex.sets[0].weight || 0) * 0.9));
         const allDone = ex.sets.filter(s=>s.reps).every(s=>s.done);
         const w = ex.sets[0].weight || 0;
         if (allDone) {
@@ -607,29 +634,27 @@ const ProgEngine = {
             const ar = AutoregEngine.nextWeightDelta(name);
             if (ar && typeof ar.deltaKg === 'number') inc = ar.deltaKg;
           }
-          if (typeof MesocycleEngine !== 'undefined' && MesocycleEngine.isDeload && MesocycleEngine.isDeload()) {
-            return round2(Math.max(0, w * 0.9));
-          }
           return round2(w + inc);
         }
         return w;
       }
     }
-    return null;
+    return deloadOnly;
   },
   prevString(name) {
     const ws = S.g('workouts') || [];
-    if (!this._prevMap || this._prevLen !== ws.length) {
+    const u = S.g('user.units') === 'imperial' ? 'lb' : 'kg';
+    if (!this._prevMap || this._prevLen !== ws.length || this._prevUnit !== u) {
       this._prevLen = ws.length;
+      this._prevUnit = u;
       const map = Object.create(null);
-      const u = S.g('user.units') === 'imperial' ? 'lb' : 'kg';
       for (let i = ws.length - 1; i >= 0; i--) {
         (ws[i].exercises || []).forEach(function(ex) {
           if (!ex || (!ex.name && !ex.exId) || !ex.sets || !ex.sets.length) return;
           const key = ex.name || ex.exId;
           if (map[key]) return;
           const s = ex.sets[0];
-          const line = 'Last: ' + (s.weight || 0) + u + ' × ' + (s.reps || 0);
+          const line = 'Last: ' + weightFromKg(s.weight || 0) + u + ' × ' + (s.reps || 0);
           if (ex.name) map[ex.name] = line;
           if (ex.exId) map[ex.exId] = line;
         });
@@ -1620,8 +1645,8 @@ window.MuscleEngine = MuscleEngine;
 ══════════════════════════════════════════════════════ */
 const SupplementDB = [
   { id:'creatine', name:'Creatine Monohydrate', cat:'Performance', timing:'anytime', dose:'5g', notes:'Daily consistency matters most. Time is irrelevant.', caffeine:false, halfLife:0 },
-  { id:'whey', name:'Whey Protein', cat:'Protein', timing:'post', dose:'1 scoop (25-30g protein)', notes:'Take within 60 min post-workout.', caffeine:false, halfLife:0 },
-  { id:'iso100', name:'ISO 100 Dymatize', cat:'Protein', timing:'post', dose:'1 scoop', notes:'Take within 30 min for optimal muscle protein synthesis.', caffeine:false, halfLife:0 },
+  { id:'whey', name:'Whey Protein', cat:'Protein', timing:'post', dose:'1 scoop (25-30g protein)', notes:'Any time that helps you hit your daily protein. Within about 2 hours of training is fine.', caffeine:false, halfLife:0 },
+  { id:'iso100', name:'ISO 100 Dymatize', cat:'Protein', timing:'post', dose:'1 scoop', notes:'Any time that helps you hit your daily protein. Within about 2 hours of training is fine.', caffeine:false, halfLife:0 },
   { id:'c4', name:'Pre-Workout C4', cat:'Pre-Workout', timing:'pre', dose:'1 scoop', notes:'Take 20-30 min before training. Avoid after 2pm if sleeping by 10pm.', caffeine:true, halfLife:5 },
   { id:'ghost', name:'Pre-Workout Ghost', cat:'Pre-Workout', timing:'pre', dose:'1 scoop', notes:'Take 20-30 min before. Contains caffeine.', caffeine:true, halfLife:5 },
   { id:'casein', name:'Casein Protein', cat:'Protein', timing:'night', dose:'1 scoop', notes:'Before bed — slow-digesting for overnight recovery.', caffeine:false, halfLife:0 },
@@ -1629,12 +1654,12 @@ const SupplementDB = [
   { id:'bcaa', name:'BCAAs', cat:'Recovery', timing:'intra', dose:'5-10g', notes:'During training or post-workout.', caffeine:false, halfLife:0 },
   { id:'glutamine', name:'Glutamine', cat:'Recovery', timing:'post', dose:'5g', notes:'Post-workout to support recovery.', caffeine:false, halfLife:0 },
   { id:'omega3', name:'Omega-3 Fish Oil', cat:'Health', timing:'with_meal', dose:'2-3g', notes:'Take with meals to reduce GI issues.', caffeine:false, halfLife:0 },
-  { id:'vitd', name:'Vitamin D3 + K2', cat:'Health', timing:'morning', dose:'2000-4000 IU', notes:'Morning with food for best absorption.', caffeine:false, halfLife:0 },
-  { id:'zinc', name:'Zinc', cat:'Health', timing:'night', dose:'25-30mg', notes:'Before bed — enhances testosterone and sleep quality.', caffeine:false, halfLife:0 },
+  { id:'vitd', name:'Vitamin D3 + K2', cat:'Health', timing:'morning', dose:'2000-4000 IU', notes:'With food. Contains vitamin K: ask your doctor first if you take warfarin.', caffeine:false, halfLife:0 },
+  { id:'zinc', name:'Zinc', cat:'Health', timing:'night', dose:'25-30mg', notes:'Useful if you are low in zinc. Not shown to raise testosterone in trained men.', caffeine:false, halfLife:0 },
   { id:'magnesium', name:'Magnesium Glycinate', cat:'Recovery', timing:'night', dose:'300-400mg', notes:'Before bed — improves sleep quality and recovery.', caffeine:false, halfLife:0 },
   { id:'multi', name:'Multivitamin', cat:'Health', timing:'morning', dose:'1 serving', notes:'Morning with breakfast.', caffeine:false, halfLife:0 },
   { id:'collagen', name:'Collagen Peptides', cat:'Recovery', timing:'morning', dose:'10-15g', notes:'Morning with vitamin C for absorption.', caffeine:false, halfLife:0 },
-  { id:'ashwa', name:'Ashwagandha', cat:'Adaptogen', timing:'night', dose:'300-600mg', notes:'Before bed — reduces cortisol, improves stress resilience.', caffeine:false, halfLife:0 },
+  { id:'ashwa', name:'Ashwagandha', cat:'Adaptogen', timing:'night', dose:'300-600mg', notes:'May ease stress. Avoid if pregnant, breastfeeding, or with liver, thyroid or autoimmune disease. Rare liver injury reported.', caffeine:false, halfLife:0 },
   { id:'beta', name:'Beta-Alanine', cat:'Performance', timing:'pre', dose:'3.2g', notes:'Pre-workout. May cause harmless tingling.', caffeine:false, halfLife:0 },
   { id:'citrulline', name:'Citrulline Malate', cat:'Performance', timing:'pre', dose:'6-8g', notes:'Pre-workout for pump and endurance.', caffeine:false, halfLife:0 },
   { id:'caffeine', name:'Caffeine Pills', cat:'Stimulant', timing:'pre', dose:'100-200mg', notes:'Pre-workout. Limit after 2pm. Max 400mg/day.', caffeine:true, halfLife:5 },
@@ -1692,7 +1717,7 @@ const CoachEngine = {
     try {
       const r = S.g('recovery') || {};
       const score = ReadinessEngine.score();
-      const streak = StreakEngine.get();
+      const streak = StreakEngine.trainingRun();
       const weeklyGoal = S.g('user.weeklyGoal') || 4;
       const weekWkts = StreakEngine.weekWorkouts();
       const tone = S.g('settings.coachTone') || 'motivational';
@@ -1718,7 +1743,7 @@ const CoachEngine = {
       const sleep = r.sleep || 7.5;
       if (sleep < 6) msgs.push({t:'Critical Sleep Debt',
         m:m3('Under 6 hours hurts muscle protein synthesis and performance. 8+ hours tonight is the priority.',
-             'Sub-6h sleep: MPS reduced ~18%, cortisol elevated, CNS recovery incomplete. Sleep is the primary intervention tonight.',
+             'Short sleep slows recovery. One full night without sleep cut muscle protein synthesis by 18% in a small study.',
              'Under 6 hours. Weak. Fix it — sleep is where you grow.'),
         i:'😴',c:'var(--danger)'});
       else if (sleep >= 8) msgs.push({t:'Optimal Recovery',
@@ -1770,8 +1795,8 @@ const CoachEngine = {
 
       const hydration = r.hydration || 2.5;
       if (hydration < 1.5) msgs.push({t:'Hydration Alert',
-        m:m3('Low hydration reduces strength by up to 20%. Drink 500ml immediately before training.',
-             'Fluid deficit detected. Hypohydration at 2% body mass loss reduces strength output 19%. Hydrate now.',
+        m:m3('Low hydration can hurt performance, endurance most. Drink some water before training.',
+             'Dehydration appears to cut strength by about 2% and high-intensity endurance by about 10%.',
              'Under 1.5L. Drink 500ml now. Dehydration is a performance killer.'),
         i:'💧',c:'var(--c1)'});
 

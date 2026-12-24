@@ -29,7 +29,10 @@ reg('briefing', function() {
 
   const scoreColor = score >= 80 ? 'var(--success)' : score >= 60 ? 'var(--c1)' : score >= 40 ? 'var(--warn)' : 'var(--danger)';
 
-  const coachMsg = ReadinessEngine.coachQuote(score, personality);
+  /* No check-in means the score is built from default values: say so. */
+  const checked = ReadinessEngine.hasCheckIn();
+  const rd = ReadinessEngine.display();
+  const coachMsg = checked ? ReadinessEngine.coachQuote(score, personality) : 'Do a quick check-in on the Recovery screen for a better read on today.';
 
   const injuryAlert = injuries.length ?
     '<div style="background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:14px;padding:14px;margin:0 16px 14px;display:flex;gap:12px">' +
@@ -43,9 +46,9 @@ reg('briefing', function() {
     '<div style="padding:calc(20px + var(--top-safe)) 20px 24px;text-align:center;' +
     'background:linear-gradient(180deg,rgba(var(--c1-rgb),0.08) 0%,transparent 100%)">' +
     '<div style="font-size:14px;color:var(--txt3);margin-bottom:4px">'+esc(timeGreeting)+', '+esc(name)+'</div>' +
-    '<div style="font-size:64px;font-weight:900;color:'+scoreColor+';letter-spacing:-3px;line-height:1;margin-bottom:6px">'+score+'</div>' +
+    '<div style="font-size:64px;font-weight:900;color:'+scoreColor+';letter-spacing:-3px;line-height:1;margin-bottom:6px">'+(rd.hideScore ? '—' : score)+'</div>' +
     '<div style="display:inline-block;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:700;' +
-    'text-transform:uppercase;letter-spacing:0.06em;background:rgba(var(--c1-rgb),0.12);color:var(--c1);margin-bottom:10px">'+rl.l+'</div>' +
+    'text-transform:uppercase;letter-spacing:0.06em;background:rgba(var(--c1-rgb),0.12);color:var(--c1);margin-bottom:10px">'+esc(!checked ? 'No check-in yet (estimate)' : rd.hideScore ? rd.word : rl.l)+'</div>' +
     '<div style="font-size:14px;color:var(--txt2);line-height:1.6;max-width:300px;margin:0 auto">'+esc(coachMsg)+'</div>' +
     '<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px">' +
     '<div class="flex-row">' + iconTile(cm.ic || 'sparkles', 'c1', 28) + '</div>' +
@@ -129,7 +132,7 @@ function _readinessBlock(score, rl, rec) {
 
 /* ── IMPROVEMENT 1: Smart Split Day Suggestion ── */
 function _splitSuggestionBlock(splitDay, cardioRec, score, user) {
-  const streak = StreakEngine.get();
+  const streak = StreakEngine.trainingRun();
   const muscleStatus = MuscleEngine.status();
   const statusMap = {};
   muscleStatus.forEach(m => { statusMap[m.name.toLowerCase()] = m.pct; });

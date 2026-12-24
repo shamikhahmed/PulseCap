@@ -6,12 +6,12 @@ var INJURY_DB = {
     id:'shoulder_dislocation', name:'Shoulder Dislocation', severity:'severe',
     anatomy:'Anterior glenohumeral dislocation — humeral head displaced anteriorly from glenoid fossa. Stretches anterior capsule, labrum, and often axillary nerve.',
     mechanism:'Fall on outstretched hand (FOOSH), forceful overhead or behind-back arm movement, contact sport impact.',
-    acute_phase:{ duration_weeks:2, do:['Wear sling for 1-2 weeks','Ice 20 min every 2-3 hours','Pendulum swings (gravity-assisted only)','Keep elbow at 90 degrees in sling'], avoid:['ANY overhead movement','Behind-back movements','All pressing exercises','Lifting any weight with injured arm'], exercises_ok:['Pendulum circles','Elbow flexion/extension','Hand grip squeezes'], exercises_avoid:['Bench press','Overhead press','Pull-ups','Rows','Push-ups'] },
+    acute_phase:{ duration_weeks:2, do:['Go to emergency care now to have the joint put back and X-rayed. Never try to put it back yourself. The steps below are for after that.','Wear sling for 1-2 weeks','Ice 20 min every 2-3 hours','Pendulum swings (gravity-assisted only)','Keep elbow at 90 degrees in sling'], avoid:['ANY overhead movement','Behind-back movements','All pressing exercises','Lifting any weight with injured arm'], exercises_ok:['Pendulum circles','Elbow flexion/extension','Hand grip squeezes'], exercises_avoid:['Bench press','Overhead press','Pull-ups','Rows','Push-ups'] },
     subacute_phase:{ duration_weeks:6, do:['Passive then active ROM exercises','Scapular retractions','Isometric then isotonic rotator cuff','Progress to light resistance band work','Postural exercises'], avoid:['Overhead pressing','Barbell bench press','Behind-neck movements','Wide-grip upright rows'], exercises_ok:['Band external rotation','Scapular retractions','Wall slides','Side-lying external rotation'], exercises_avoid:['Barbell bench press','Overhead press barbell','Dips'] },
     remodeling_phase:{ duration_weeks:8, do:['Progressive rotator cuff strengthening','Light dumbbell pressing (below shoulder height)','Full ROM movements with control','Proprioception and neuromuscular training'], avoid:['Behind-neck press (permanently contraindicated)','Wide-grip upright rows (permanently contraindicated)','Contact sports until medically cleared'], exercises_ok:['Light DB bench press','Face pulls','Rear delt work','Cable external rotation'], exercises_avoid:['Behind-neck press','Wide upright rows'] },
     return_to_gym_weeks:{ optimistic:12, typical:16, conservative:24 },
     red_flags:['Numbness or tingling down the arm (axillary nerve damage)','Unable to lift arm at all after 2 weeks','Recurrent dislocation events','Significant swelling that does not reduce within 48 hours','Visible deformity that persists'],
-    evidence_source:'Kearney et al BMJ 2024 — 40-90% recurrence rate in under-25s. Surgical stabilisation often recommended for young athletes after first dislocation.'
+    evidence_source:'NHS guidance: a dislocated shoulder is an emergency. Repeat dislocation is common in young people. Kearney et al BMJ 2024 compared physiotherapy with advice after a first dislocation. Surgical stabilisation often recommended for young athletes after first dislocation.'
   },
 
   ankle_sprain_mild: {
@@ -67,11 +67,11 @@ var INJURY_DB = {
     anatomy:'Degenerative changes or micro-tearing of the patellar tendon (inferior pole of patella). AKA "jumper\'s knee." Most common in volleyball, basketball, weightlifting.',
     mechanism:'Repetitive loading of knee extensor mechanism — jumping, landing, heavy squatting. Sudden load increase is key risk factor.',
     acute_phase:{ duration_weeks:2, do:['Load reduction — reduce training volume 50-70%','Ice post-exercise (not before)','Isometric knee extension (5x45s wall sit) — immediate pain relief','Avoid activities that provoke pain above 3/10'], avoid:['Deep squats past 90 degrees','Running and jumping','Stairs with heavy load','Kneeling with force'], exercises_ok:['Wall sit (isometric)','Swimming','Cycling (low resistance)','Upper body training'], exercises_avoid:['Box jumps','Heavy squat','Running','Stairs with load'] },
-    subacute_phase:{ duration_weeks:8, do:['Alfredson eccentric protocol: decline squat 3x15 twice daily at 70% pain threshold','Heavy slow resistance (HSR): 4x6 at high load with 3s eccentric','Progressive loading — pain up to 5/10 during exercise is acceptable'], avoid:['Jumping and impact before strength base is established','Sudden volume spikes'], exercises_ok:['Decline squats (eccentric)','Leg press (slow tempo)','Romanian deadlift','Step-ups'], exercises_avoid:['Drop jumps','Sprint running','Box jumps (until 3+ months)'] },
+    subacute_phase:{ duration_weeks:8, do:['Eccentric decline squat 3x15 twice daily at 70% pain threshold','Heavy slow resistance (HSR): 4x6 at high load with 3s eccentric','Progressive loading — pain up to 5/10 during exercise is acceptable'], avoid:['Jumping and impact before strength base is established','Sudden volume spikes'], exercises_ok:['Decline squats (eccentric)','Leg press (slow tempo)','Romanian deadlift','Step-ups'], exercises_avoid:['Drop jumps','Sprint running','Box jumps (until 3+ months)'] },
     remodeling_phase:{ duration_weeks:6, do:['Return to full loading with maintenance HSR program','Jump training graded introduction (single-leg before double)','Sports-specific loading with continued tendon loading'], avoid:['Abandoning loading program — tendons need continued stimulus'], exercises_ok:['Full squat','Jumping (graded)','Running (graded)','All sport training'], exercises_avoid:[] },
     return_to_gym_weeks:{ optimistic:6, typical:12, conservative:24 },
     red_flags:['Complete rupture — acute inability to extend knee and palpable gap in tendon','Rapid progressive worsening despite load reduction','Significant swelling and heat'],
-    evidence_source:'Alfredson et al 1998 heavy eccentric loading protocol. Bohm et al BJSM 2015 — HSR equally effective. VISA-P questionnaire for monitoring.'
+    evidence_source:'Kongsgaard et al 2009 — for patellar tendon pain, heavy slow resistance worked as well as eccentric decline squats at 12 weeks. VISA-P questionnaire for monitoring.'
   },
 
   acl_tear: {
@@ -83,7 +83,7 @@ var INJURY_DB = {
     remodeling_phase:{ duration_weeks:22, do:['Limb symmetry index >90% before return to sport','Hop tests to assess readiness','Strength testing — quad and hamstring symmetry','Graded plyometric and running programme','Minimum 9 months return to sport — 18-24 months ideal for contact sport'], avoid:['Return before strength symmetry established','Contact sport before 12 months minimum'], exercises_ok:['Full gym training','Running programme','Jumping (progressive)','Sport-specific drills'], exercises_avoid:['Full contact sport (pre-9 months)','Pivoting drills (pre-9 months)'] },
     return_to_gym_weeks:{ optimistic:24, typical:36, conservative:52 },
     red_flags:['Failure of graft (re-injury pop)','Progressive loss of extension (arthrofibrosis)','Significant swelling post-exercise that does not resolve','Knee giving way during activities of daily living'],
-    evidence_source:'Grindem et al BJSM 2016 — each month delay in return to sport reduces re-injury risk by 51%. Ideal return at 18-24 months for contact sports (ACL Study Group 2024).'
+    evidence_source:'Grindem et al BJSM 2016 — each month delay in return to sport reduces re-injury risk by 51%, up to 9 months, with no further benefit after. Ideal return at 18-24 months for contact sports (ACL Study Group 2024).'
   },
 
   tennis_elbow: {
@@ -95,7 +95,7 @@ var INJURY_DB = {
     remodeling_phase:{ duration_weeks:6, do:['Full return to grip training with progressive load','Maintenance eccentric program 3x/week','Technique review to prevent recurrence'], avoid:['Abrupt load increases in grip-intensive exercises'], exercises_ok:['Full barbell and dumbbell training','Pull-ups','All exercises'], exercises_avoid:[] },
     return_to_gym_weeks:{ optimistic:6, typical:10, conservative:24 },
     red_flags:['Numbness or tingling in ring/little finger (radial tunnel vs cubital tunnel)','Inability to fully extend elbow (loose body)','Night pain unrelated to position'],
-    evidence_source:'Stasinopoulos & Johnson, BJSM 2006 — Tyler Twist (Theraband Flexbar) eccentric protocol: 3x15 twice daily, clinically validated.'
+    evidence_source:'Tyler et al 2010 — adding the Tyler Twist (Theraband Flexbar) eccentric exercise to standard physiotherapy improved tennis elbow. A small trial.'
   },
 
   golfers_elbow: {
@@ -143,7 +143,7 @@ var INJURY_DB = {
     remodeling_phase:{ duration_weeks:3, do:['Full sprint return with graded acceleration work','Sport-specific training','Maintain nordic curl program long-term (injury prevention)'], avoid:['Neglecting maintenance program — high re-injury rate'], exercises_ok:['Full training','Sprint running','All exercises'], exercises_avoid:[] },
     return_to_gym_weeks:{ optimistic:1, typical:4, conservative:7 },
     red_flags:['Palpable gap at proximal hamstring (complete avulsion — URGENT)','Severe bruising tracking into buttock','Unable to walk 48 hours after injury','Sciatic nerve symptoms (tingling down leg)'],
-    evidence_source:'Petersen et al AJSM 2011 — Nordic hamstring curl reduces hamstring injury rate by 51% in football players. Askling criteria for return to sprint training.'
+    evidence_source:'Petersen et al AJSM 2011 — Nordic hamstring curl reduces hamstring injuries by about 70% in football players. Askling criteria for return to sprint training.'
   },
 
   quad_strain: {
@@ -191,7 +191,7 @@ var INJURY_DB = {
     remodeling_phase:{ duration_weeks:2, do:['Full adductor strength return','Sport-specific loading including lateral movements','Maintain Copenhagen exercise program long-term'], avoid:['No permanent restrictions when fully recovered'], exercises_ok:['Full training including sumo squat','All lateral movements'], exercises_avoid:[] },
     return_to_gym_weeks:{ optimistic:2, typical:4, conservative:7 },
     red_flags:['Sports hernia if pubic pain persists (differs from muscle strain)','Unable to walk without pain at 48 hours','Bilateral groin pain (osteitis pubis consideration)'],
-    evidence_source:'Harting et al — Copenhagen adductor exercise reduces adductor injury rate by 41% (Engebretsen et al, BJSM 2008). KEY injury prevention exercise.'
+    evidence_source:'Harøy et al BJSM 2019 — an adductor programme with the Copenhagen exercise cut groin problems by 41% in football players. KEY injury prevention exercise.'
   },
 
   achilles_tendinopathy: {

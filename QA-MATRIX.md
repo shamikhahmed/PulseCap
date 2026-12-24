@@ -1,18 +1,18 @@
 # PulseCap — QA Matrix
 
-> Generated 2026-10-21 · demo profile · 18 screens · 756 checks · **756 pass / 0 fail**
+> Generated 2026-12-24 · demo profile · 18 screens · 751 checks · **751 pass / 0 fail**
 
 | Screen | Element | Expected | Actual | Status |
 |--------|---------|----------|--------|--------|
 | briefing | button "Switch profile" | visible control ≥40px min edge + accessible name (or hidden) | 106×44 name=true | pass |
-| briefing | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
-| briefing | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
-| briefing | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| briefing | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| briefing | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
+| briefing | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
 | briefing | button "Add chest volume — 6/12 sets this week. Open coach" | visible control ≥40px min edge + accessible name (or hidden) | 1088×45 name=true | pass |
 | dashboard | button "Switch profile" | visible control ≥40px min edge + accessible name (or hidden) | 106×44 name=true | pass |
-| dashboard | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
-| dashboard | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
-| dashboard | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| dashboard | button "Start workout" | visible control ≥40px min edge + accessible name (or hidden) | 1087×56 name=true | pass |
+| dashboard | button "Do a different workout" | visible control ≥40px min edge + accessible name (or hidden) | 1087×48 name=true | pass |
+| dashboard | button "Can’t train today?" | visible control ≥40px min edge + accessible name (or hidden) | 1087×48 name=true | pass |
 | dashboard | button "Add chest volume — 6/12 sets this week. Open coach" | visible control ≥40px min edge + accessible name (or hidden) | 1088×45 name=true | pass |
 | dashboard | click smoke "Switch profile" | responds without pageerror | ok | pass |
 | equipment-setup | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
@@ -20,7 +20,7 @@
 | equipment-setup | button "Home Gym" | visible control ≥40px min edge + accessible name (or hidden) | 267×40 name=true | pass |
 | equipment-setup | button "Outdoors / Park" | visible control ≥40px min edge + accessible name (or hidden) | 267×40 name=true | pass |
 | equipment-setup | button "Travel / Hotel" | visible control ≥40px min edge + accessible name (or hidden) | 267×40 name=true | pass |
-| equipment-setup | input "leg press, cables, Rogue…" | visible control ≥40px min edge + accessible name (or hidden) | 1088×50 name=true | pass |
+| equipment-setup | input "leg press, cables, Rogue…" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
 | equipment-setup | select "All brands (optional)Life FitnessTechnogymHammer StrengthPrecorMatrixCybexNautil" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | equipment-setup | button "Full Gym" | visible control ≥40px min edge + accessible name (or hidden) | 103×40 name=true | pass |
 | equipment-setup | button "Home Basics" | visible control ≥40px min edge + accessible name (or hidden) | 131×40 name=true | pass |
@@ -567,64 +567,65 @@
 | guide | button "Bands & chains (accommodating resistance)Intensity · Advanced" | visible control ≥40px min edge + accessible name (or hidden) | 1088×62 name=true | pass |
 | guide | button "Blood-flow restriction (BFR)Intensity · Advanced" | visible control ≥40px min edge + accessible name (or hidden) | 1088×62 name=true | pass |
 | library | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
-| library | button "All" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Full body" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Upper" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Lower" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Strength" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Core" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Cardio" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
-| library | button "Mobility" | visible control ≥40px min edge + accessible name (or hidden) | 266×36 name=true | pass |
+| library | button "All" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Full body" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Upper" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Lower" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Strength" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Core" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Cardio" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
+| library | button "Mobility" | visible control ≥40px min edge + accessible name (or hidden) | 266×35 name=true | pass |
 | library | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 24×24 name=true | pass |
-| library | button "Good for your goalDumbbell Full Body45 min · Any level · 6 exercisesA complete s" | visible control ≥40px min edge + accessible name (or hidden) | 1088×112 name=true | pass |
-| library | button "Good for your goalPush Day55 min · Intermediate · 6 exercisesChest, shoulders an" | visible control ≥40px min edge + accessible name (or hidden) | 1088×112 name=true | pass |
-| library | button "Good for your goalPull Day50 min · Intermediate · 6 exercisesBack and biceps — t" | visible control ≥40px min edge + accessible name (or hidden) | 1088×112 name=true | pass |
-| library | button "Upper Body55 min · Any level · 7 exercisesPush and pull in one session — pairs w" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Chest & Triceps50 min · Intermediate · 6 exercisesA focused chest day with the a" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Back & Biceps50 min · Intermediate · 6 exercisesThickness and width for the back" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Shoulders & Arms50 min · Intermediate · 7 exercisesRounder shoulders and fuller " | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Dumbbell Upper Body45 min · Any level · 7 exercisesChest, back, shoulders and ar" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Leg Day55 min · Intermediate · 6 exercisesQuads, hamstrings, glutes and calves —" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Lower Body50 min · Any level · 6 exercisesPairs with Upper Body for a balanced 4" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Glutes Focus45 min · Any level · 6 exercisesHip thrusts and friends — the glute-" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Dumbbell Lower Body40 min · Any level · 5 exercisesLegs and glutes with dumbbell" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Knee-Friendly Legs40 min · Any level · 6 exercisesHips do the work, knees stay c" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Abs in 10 Minutes10 min · Any level · 5 exercisesQuick core finisher — tack it o" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Beginner Full Body45 min · Beginner · 6 exercisesEvery major muscle, simple lift" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Machine Full Body40 min · Beginner · 7 exercisesMachines guide the path, so you " | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Home Legs & Glutes30 min · Beginner · 6 exercisesNo equipment, still a proper le" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "20-Minute Express20 min · Any level · 4 exercisesShort on time. Four moves back " | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Strength 5×5 — A50 min · Any level · 3 exercisesThree big barbell lifts, five he" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Strength 5×5 — B45 min · Any level · 3 exercisesSquat again, press overhead, one" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Fat-Burn Circuit30 min · Any level · 6 exercisesStrength moves done as a circuit" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Bodyweight HIIT 1515 min · Intermediate · 5 exercisesShort, hard intervals. No e" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Zone 2 — 30 Minutes30 min · Any level · 1 exercisesSteady easy cardio — builds t" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "10-Minute Mobility Reset10 min · Any level · 6 exercisesLoosens hips, back and s" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Desk Worker Fix12 min · Any level · 6 exercisesUndo a day of sitting: open the h" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Home Full Body — No Equipment30 min · Beginner · 6 exercisesLiving room, hotel, " | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Band Upper Body30 min · Beginner · 5 exercisesA resistance band and a door ancho" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Back-Friendly Core15 min · Beginner · 5 exercisesCore strength that protects the" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Low-Impact Cardio30 min · Beginner · 2 exercisesEasy on knees and back. Steady e" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| library | button "Strength & Balance (60+)35 min · Beginner · 6 exercisesLeg strength, grip and ba" | visible control ≥40px min edge + accessible name (or hidden) | 1088×94 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Open program builder" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
+| library | button "Good for your goalDumbbell Full Body45 min · Any level · 6 exercisesA complete s" | visible control ≥40px min edge + accessible name (or hidden) | 1087×110 name=true | pass |
+| library | button "Good for your goalPush Day55 min · Intermediate · 6 exercisesChest, shoulders an" | visible control ≥40px min edge + accessible name (or hidden) | 1087×110 name=true | pass |
+| library | button "Good for your goalPull Day50 min · Intermediate · 6 exercisesBack and biceps — t" | visible control ≥40px min edge + accessible name (or hidden) | 1087×110 name=true | pass |
+| library | button "Upper Body55 min · Any level · 7 exercisesPush and pull in one session — pairs w" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Chest & Triceps50 min · Intermediate · 6 exercisesA focused chest day with the a" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Back & Biceps50 min · Intermediate · 6 exercisesThickness and width for the back" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Shoulders & Arms50 min · Intermediate · 7 exercisesRounder shoulders and fuller " | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Dumbbell Upper Body45 min · Any level · 7 exercisesChest, back, shoulders and ar" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Leg Day55 min · Intermediate · 6 exercisesQuads, hamstrings, glutes and calves —" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Lower Body50 min · Any level · 6 exercisesPairs with Upper Body for a balanced 4" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Glutes Focus45 min · Any level · 6 exercisesHip thrusts and friends — the glute-" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Dumbbell Lower Body40 min · Any level · 5 exercisesLegs and glutes with dumbbell" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Knee-Friendly Legs40 min · Any level · 6 exercisesHips do the work, knees stay c" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Abs in 10 Minutes10 min · Any level · 5 exercisesQuick core finisher — tack it o" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Beginner Full Body45 min · Beginner · 6 exercisesEvery major muscle, simple lift" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Machine Full Body40 min · Beginner · 7 exercisesMachines guide the path, so you " | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Home Legs & Glutes30 min · Beginner · 6 exercisesNo equipment, still a proper le" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "20-Minute Express20 min · Any level · 4 exercisesShort on time. Four moves back " | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Strength 5×5 — A50 min · Any level · 3 exercisesThree big barbell lifts, five he" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Strength 5×5 — B45 min · Any level · 3 exercisesSquat again, press overhead, one" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Fat-Burn Circuit30 min · Any level · 6 exercisesStrength moves done as a circuit" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Bodyweight HIIT 1515 min · Intermediate · 5 exercisesShort, hard intervals. No e" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Zone 2 — 30 Minutes30 min · Any level · 1 exercisesSteady easy cardio — builds t" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "10-Minute Mobility Reset10 min · Any level · 6 exercisesLoosens hips, back and s" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Desk Worker Fix12 min · Any level · 6 exercisesUndo a day of sitting: open the h" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Home Full Body — No Equipment30 min · Beginner · 6 exercisesLiving room, hotel, " | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Band Upper Body30 min · Beginner · 5 exercisesA resistance band and a door ancho" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Back-Friendly Core15 min · Beginner · 5 exercisesCore strength that protects the" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Low-Impact Cardio30 min · Beginner · 2 exercisesEasy on knees and back. Steady e" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| library | button "Strength & Balance (60+)35 min · Beginner · 6 exercisesLeg strength, grip and ba" | visible control ≥40px min edge + accessible name (or hidden) | 1087×93 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review & install" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Open program builder" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
 | my-plan | input "Choose PDF or JSON" | visible control ≥40px min edge + accessible name (or hidden) | hidden | pass |
-| my-plan | button "Paste plan text" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
-| my-plan | button "Review last import" | visible control ≥40px min edge + accessible name (or hidden) | 1019×44 name=true | pass |
+| my-plan | button "Paste plan text" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
+| my-plan | button "Review last import" | visible control ≥40px min edge + accessible name (or hidden) | 1054×44 name=true | pass |
 | my-plan | click smoke "Review & install" | responds without pageerror | ok | pass |
 | nutrition | div[role=button] "+ Log" | visible control ≥40px min edge + accessible name (or hidden) | 35×27 name=true | pass |
 | nutrition | button "Breakfast" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
 | nutrition | button "Lunch" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
 | nutrition | button "Dinner" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
 | nutrition | button "Snacks" | visible control ≥40px min edge + accessible name (or hidden) | 266×38 name=true | pass |
-| nutrition | input "Search roti, karahi, oats…" | visible control ≥40px min edge + accessible name (or hidden) | 1088×50 name=true | pass |
-| nutrition | div[role=button] "0/8 glasses" | visible control ≥40px min edge + accessible name (or hidden) | 73×27 name=true | pass |
+| nutrition | input "Search roti, karahi, oats…" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
+| nutrition | button "Scan with camera" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
+| nutrition | div[role=button] "5/8 glasses" | visible control ≥40px min edge + accessible name (or hidden) | 73×27 name=true | pass |
 | nutrition | button "Glass 1" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | nutrition | button "Glass 2" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | nutrition | button "Glass 3" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
@@ -633,68 +634,62 @@
 | nutrition | button "Glass 6" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | nutrition | button "Glass 7" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
 | nutrition | button "Glass 8" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
+| nutrition | div[role=button] "Clear" | visible control ≥40px min edge + accessible name (or hidden) | 33×27 name=true | pass |
 | nutrition | div[role=button] "+ Add" | visible control ≥40px min edge + accessible name (or hidden) | 37×27 name=true | pass |
-| nutrition | button "Done" | visible control ≥40px min edge + accessible name (or hidden) | 63×44 name=true | pass |
-| nutrition | button "Done" | visible control ≥40px min edge + accessible name (or hidden) | 63×44 name=true | pass |
 | nutrition | button "+ Add" | visible control ≥40px min edge + accessible name (or hidden) | 68×44 name=true | pass |
 | nutrition | button "+ Add" | visible control ≥40px min edge + accessible name (or hidden) | 68×44 name=true | pass |
 | nutrition | button "+ Add" | visible control ≥40px min edge + accessible name (or hidden) | 68×44 name=true | pass |
 | nutrition | button "+ Add" | visible control ≥40px min edge + accessible name (or hidden) | 68×44 name=true | pass |
 | nutrition | click smoke "Breakfast" | responds without pageerror | ok | pass |
-| onboarding | input "Your name" | visible control ≥40px min edge + accessible name (or hidden) | 1072×50 name=true | pass |
-| onboarding | button "Build muscleLog progressive sets" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "Lose fatKeep protein and sessions honest" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "Get strongerSame lifts, better logs" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "Gain weightA real surplus, not a guess" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "Stay consistentShow up more than you skip" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "FemaleMifflin-St Jeor female formula" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "MaleMifflin-St Jeor male formula" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
-| onboarding | button "Prefer not to sayAverage of both formulas — labelled as an estimate" | visible control ≥40px min edge + accessible name (or hidden) | 1072×71 name=true | pass |
+| onboarding | input "Your name" | visible control ≥40px min edge + accessible name (or hidden) | 1072×48 name=true | pass |
+| onboarding | button "Build muscleLog progressive sets" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "Lose fatKeep protein and sessions honest" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "Get strongerSame lifts, better logs" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "Gain weightA real surplus, not a guess" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "Stay consistentShow up more than you skip" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "FemaleMifflin-St Jeor female formula" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "MaleMifflin-St Jeor male formula" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
+| onboarding | button "Prefer not to sayAverage of both formulas — labelled as an estimate" | visible control ≥40px min edge + accessible name (or hidden) | 1072×70 name=true | pass |
 | onboarding | button "Continue" | visible control ≥40px min edge + accessible name (or hidden) | 1072×44 name=true | pass |
 | photos | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | hidden | pass |
 | plan-import | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 45×44 name=true | pass |
 | plan-import | button "Back to Programs" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | profiles | button "Close" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |
-| profiles | div[role=button] "MMy ProfileTap to switchDelete" | visible control ≥40px min edge + accessible name (or hidden) | 1088×86 name=true | pass |
+| profiles | div[role=button] "MMy ProfileTap to switchDelete" | visible control ≥40px min edge + accessible name (or hidden) | 1087×86 name=true | pass |
 | profiles | button "Delete" | visible control ≥40px min edge + accessible name (or hidden) | 57×32 name=true | pass |
-| profiles | div[role=button] "DDemo Mode Demo data●" | visible control ≥40px min edge + accessible name (or hidden) | 1088×86 name=true | pass |
+| profiles | div[role=button] "DDemo Mode Demo data●" | visible control ≥40px min edge + accessible name (or hidden) | 1087×86 name=true | pass |
 | profiles | button "+ New Profile" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | profiles | button "Load sample athletes" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | progress | select "Barbell Bench PressOverhead PressIncline Dumbbell PressDeadliftBarbell RowLat Pu" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
-| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseFri 18 Sept9110" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownSun 20 Sept5555kg · 1h " | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseFri 25 Sept9110" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownSun 27 Sept5555kg · 54m" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseFri 2 Oct9110kg" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownSun 4 Oct5555kg · 57m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseFri 9 Oct9110kg" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownSun 11 Oct5555kg · 56m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseFri 16 Oct9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownSun 18 Oct5555kg · 59m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 21 Nov9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 23 Nov5555kg · 1h 3" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 28 Nov9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 30 Nov5555kg · 48m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 5 Dec9110kg" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 7 Dec5555kg · 1h 8m" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 12 Dec9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 14 Dec5555kg · 1h ›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 19 Dec9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 21 Dec5555kg · 1h 6" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "+ Log" | visible control ≥40px min edge + accessible name (or hidden) | 35×27 name=true | pass |
 | progress | button "Progress photos" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | progress | click smoke "Progress photos" | responds without pageerror | ok | pass |
 | recovery | button "Back" | visible control ≥40px min edge + accessible name (or hidden) | 45×44 name=true | pass |
 | recovery | button "Check-in" | visible control ≥40px min edge + accessible name (or hidden) | 84×33 name=true | pass |
 | recovery | button "Debt" | visible control ≥40px min edge + accessible name (or hidden) | 59×33 name=true | pass |
-| recovery | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×4 name=true | pass |
-| recovery | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×4 name=true | pass |
-| recovery | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×4 name=true | pass |
-| recovery | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×4 name=true | pass |
-| recovery | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×4 name=true | pass |
-| recovery | button "Log Recovery" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
-| recovery | button "Shoulders5 min · 5 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×57 name=true | pass |
-| recovery | button "Hips6 min · 5 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×57 name=true | pass |
-| recovery | button "Spine5 min · 5 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×57 name=true | pass |
-| recovery | button "Full body8 min · 6 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×57 name=true | pass |
-| recovery | button "Ankles & calves4 min · 4 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×57 name=true | pass |
-| recovery | button "Wrists & elbows4 min · 4 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×57 name=true | pass |
+| recovery | div[role=button] "Edit" | visible control ≥40px min edge + accessible name (or hidden) | 25×27 name=true | pass |
+| recovery | button "Shoulders5 min · 5 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| recovery | button "Hips6 min · 5 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| recovery | button "Spine5 min · 5 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| recovery | button "Full body8 min · 6 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| recovery | button "Ankles & calves4 min · 4 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
+| recovery | button "Wrists & elbows4 min · 4 drills" | visible control ≥40px min edge + accessible name (or hidden) | 1088×56 name=true | pass |
 | recovery | button "Body Intelligence →" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |
 | recovery | click smoke "←" | responds without pageerror | ok | pass |
 | rehab | div[role=button] "+ Log" | visible control ≥40px min edge + accessible name (or hidden) | 35×27 name=true | pass |
@@ -726,21 +721,21 @@
 | settings | button[role=tab] "Alerts" | visible control ≥40px min edge + accessible name (or hidden) | 64×44 name=true | pass |
 | settings | button[role=tab] "Privacy" | visible control ≥40px min edge + accessible name (or hidden) | 73×44 name=true | pass |
 | settings | button[role=tab] "About" | visible control ≥40px min edge + accessible name (or hidden) | 65×44 name=true | pass |
-| settings | input "Your name" | visible control ≥40px min edge + accessible name (or hidden) | 1088×50 name=true | pass |
-| settings | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 539×50 name=true | pass |
+| settings | input "Your name" | visible control ≥40px min edge + accessible name (or hidden) | 1088×48 name=true | pass |
+| settings | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 539×48 name=true | pass |
 | settings | select "Sex" | visible control ≥40px min edge + accessible name (or hidden) | 539×49 name=true | pass |
-| settings | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 539×50 name=true | pass |
-| settings | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 539×50 name=true | pass |
+| settings | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 539×48 name=true | pass |
+| settings | input "INPUT" | visible control ≥40px min edge + accessible name (or hidden) | 539×48 name=true | pass |
 | settings | select "23456" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | settings | select "Build MuscleLose FatGain WeightGet HealthierRecompositionStrengthAthleticCardio " | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | settings | select "BeginnerIntermediateAdvancedAthlete" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | settings | select "SedentaryLight ActiveModerately ActiveVery ActiveExtremely Active" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
-| settings | button "Log Weight Today" | visible control ≥40px min edge + accessible name (or hidden) | 163×40 name=true | pass |
+| settings | button "Log Weight Today" | visible control ≥40px min edge + accessible name (or hidden) | 162×40 name=true | pass |
 | settings | button "Manage injuries in Rehab" | visible control ≥40px min edge + accessible name (or hidden) | 210×40 name=true | pass |
 | settings | click smoke "Account" | responds without pageerror | ok | pass |
-| split-builder | input "Day name (e.g. Push)" | visible control ≥40px min edge + accessible name (or hidden) | 968×50 name=true | pass |
+| split-builder | input "Day name (e.g. Push)" | visible control ≥40px min edge + accessible name (or hidden) | 968×48 name=true | pass |
 | split-builder | button "Duplicate" | visible control ≥40px min edge + accessible name (or hidden) | 82×44 name=true | pass |
-| split-builder | input "Search exercises you can perform…" | visible control ≥40px min edge + accessible name (or hidden) | 1058×50 name=true | pass |
+| split-builder | input "Search exercises you can perform…" | visible control ≥40px min edge + accessible name (or hidden) | 1058×48 name=true | pass |
 | split-builder | button "+ Add session" | visible control ≥40px min edge + accessible name (or hidden) | 541×44 name=true | pass |
 | split-builder | button "Save program" | visible control ≥40px min edge + accessible name (or hidden) | 539×44 name=true | pass |
 | workout | button "Exercise search" | visible control ≥40px min edge + accessible name (or hidden) | 44×44 name=true | pass |

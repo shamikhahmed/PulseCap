@@ -44,14 +44,16 @@ window.migrateRecoveryMerge = function() {
 };
 
 function _readinessSummary(score, rl) {
+  const checked = ReadinessEngine.hasCheckIn();
+  const rd = ReadinessEngine.display();
   return '<div class="readiness-card">' +
     '<div style="display:flex;align-items:center;gap:20px">' +
     '<div>' +
-    '<div class="readiness-score">'+score+'</div>' +
-    '<div class="readiness-label '+rl.cls+'">'+rl.l+'</div>' +
+    '<div class="readiness-score">'+(rd.hideScore ? '—' : score)+'</div>' +
+    '<div class="readiness-label '+rl.cls+'">'+esc(!checked ? 'No check-in yet (estimate)' : rd.hideScore ? rd.word : rl.l)+'</div>' +
     '</div>' +
     '<div  class="flex-1">' +
-    '<div class="body-14">'+esc(ReadinessEngine.message(score))+'</div>' +
+    '<div class="body-14">'+esc(checked ? ReadinessEngine.message(score) : 'Fill in the check-in below for a better read on today.')+'</div>' +
     '</div></div>' +
     '<div class="readiness-metrics">' +
     _rm('bed','Sleep') + _rm('dumbbell','Soreness') + _rm('heart','Stress') + _rm('sun','Energy') +

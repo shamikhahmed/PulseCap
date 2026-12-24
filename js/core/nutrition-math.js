@@ -33,6 +33,15 @@ const NutritionMath = {
     return { bmr: Math.round((male + female) / 2), estimate: true, sex: sex };
   },
 
+  /* No calorie cut under 18, or with a BMI below 18.5. Only judged on numbers the person gave. */
+  cutIsSafe: function(user) {
+    user = user || {};
+    const age = Number(user.age), kg = Number(user.weight), cm = Number(user.height);
+    if (age > 0 && age < 18) return false;
+    if (kg > 0 && cm > 0 && kg / Math.pow(cm / 100, 2) < 18.5) return false;
+    return true;
+  },
+
   fromUser: function(user) {
     user = user || {};
     const kg = Number(user.weight) > 0 ? Number(user.weight) : 75;
@@ -46,9 +55,14 @@ const NutritionMath = {
     const floor = Math.max(minAbs, Math.round(b.bmr * 1.1));
     let calories = tdee;
     let adj = 'maintenance';
-    if (goal === 'fat_loss') {
-      calories = Math.max(floor, Math.round(tdee * 0.8));
-      adj = 'TDEE − 20%';
+    const cutSafe = this.cutIsSafe(user);
+    if (goal === 'fat_loss' && !cutSafe) {
+      calories = tdee;
+      adj = 'maintenance';
+    } else if (goal === 'fat_loss') {
+      const cut = Math.round(tdee * 0.8);
+      calories = Math.max(floor, cut);
+      adj = cut < floor ? 'minimum safe level' : 'TDEE − 20%';
     } else if (goal === 'hypertrophy' || goal === 'strength') {
       calories = Math.round(tdee * 1.1);
       adj = 'TDEE + 10%';
@@ -78,7 +92,8 @@ const NutritionMath = {
     const goalWord = goal === 'fat_loss' ? 'fat loss' : goal === 'weight_gain' ? 'weight gain' : goal === 'hypertrophy' ? 'muscle' : goal.replace('_', ' ');
     const est = b.estimate ? ' Sex was not given, so BMR is an average of the male and female formulas.' : '';
     const line = '≈' + calories.toLocaleString('en-GB') + ' kcal — from your height, weight, age and ' +
-      days + ' session' + (days === 1 ? '' : 's') + '/week (' + adj + ' for ' + goalWord + '). An estimate; adjust by results.' + est;
+      days + ' session' + (days === 1 ? '' : 's') + '/week (' + adj + (cutSafe || goal !== 'fat_loss' ? ' for ' + goalWord : '') + '). An estimate; adjust by results.' + est +
+      (goal === 'fat_loss' && !cutSafe ? ' Fat loss is not suggested at this weight or age. Please talk to a doctor.' : '');
 
     return {
       bmr: b.bmr,

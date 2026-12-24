@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsecap-v64612';
+const CACHE = 'pulsecap-v64613';
 const ASSETS = [
   './',
   './index.html',
@@ -39,6 +39,9 @@ const ASSETS = [
   './assets/apple-touch-startup-428x926-light.png',
   './assets/apple-touch-startup-428x926-dark.png',
   './manifest.json',
+  './css/cap-poster.css',
+  './assets/welcome.webp',
+  './assets/scene.webp',
   './css/tokens.css',
   './css/cap-motion-tokens.css',
   './css/tokens.base.css',
