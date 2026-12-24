@@ -1,13 +1,19 @@
+<!-- capricorn:top (written by capricorn-lab/scripts/sync-docs.mjs) -->
 # PulseCap
 
-**Version:** 6.46.10
-**Run today’s session, log it in two taps, and see honest progress — offline, on your device.**
+**Lift. Log it. Beat last time.** Plan, log and track your training. Works offline.
 
-🔗 **Live:** https://shamikhahmed.github.io/PulseCap  
-📁 **Repo:** https://github.com/shamikhahmed/PulseCap
+![A 20 kilogram weight plate](assets/pitch/object.webp)
 
----
+**Version:** 6.47.3 · [Open PulseCap](https://shamikhahmed.github.io/PulseCap/) · [Presentation](https://shamikhahmed.github.io/PulseCap/pitch.html) · [Example days](https://shamikhahmed.github.io/apps/pulsecap/)
 
+<p><img src="assets/pitch/1.webp" alt="Today, decided." width="200"> <img src="assets/pitch/2.webp" alt="Today, decided." width="200"> <img src="assets/pitch/3.webp" alt="It knows a sore shoulder." width="200"> <img src="assets/pitch/4.webp" alt="Progress you can point at." width="200"></p>
+
+Pictures show made-up sample data.
+
+PulseCap gives general training guidance, not medical advice. Stop and get medical help if you feel pain, dizziness or chest discomfort.
+
+<!-- /capricorn:top -->
 
 ## Example stories
 
