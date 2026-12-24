@@ -1,3 +1,8 @@
+## [6.47.3] — 2026-12-24 · One object per app
+
+- The bottom bar has a clean hairline in light theme instead of a dark shadow.
+- New presentation.
+
 ## [6.47.2] — 2026-12-24 · One object per app
 
 - Light theme: the weight plate now stands on a light page, so the session name is readable. The bottom bar is white to match.

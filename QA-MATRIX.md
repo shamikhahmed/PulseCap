@@ -662,19 +662,19 @@
 | progress | select "Barbell Bench PressOverhead PressIncline Dumbbell PressDeadliftBarbell RowLat Pu" | visible control ≥40px min edge + accessible name (or hidden) | 1088×49 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 21 Nov9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 23 Nov5555kg · 52m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 23 Nov5555kg · 58m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 28 Nov9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 30 Nov5555kg · 47m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 30 Nov5555kg · 1h 3" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 5 Dec9110kg" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 7 Dec5555kg · 48m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 7 Dec5555kg · 58m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 12 Dec9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 14 Dec5555kg · 46m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 14 Dec5555kg · 55m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressT" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Legs A — Quads & CalvesBack Squat, Leg Press, Standing Calf RaiseSat 19 Dec9110k" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
-| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 21 Dec5555kg · 54m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
+| progress | div[role=button] "Pull A — Lats & BicepsDeadlift, Barbell Row, Lat PulldownMon 21 Dec5555kg · 50m›" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "Push A — Upper ChestBarbell Bench Press, Overhead Press, Incline Dumbbell PressW" | visible control ≥40px min edge + accessible name (or hidden) | 1088×65 name=true | pass |
 | progress | div[role=button] "+ Log" | visible control ≥40px min edge + accessible name (or hidden) | 35×27 name=true | pass |
 | progress | button "Progress photos" | visible control ≥40px min edge + accessible name (or hidden) | 1088×44 name=true | pass |

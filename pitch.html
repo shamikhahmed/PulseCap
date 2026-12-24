@@ -1,502 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PulseCap — Pitch Deck</title>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--accent:#FF7A1A;
-  --bg:#0d0d0f;--bg2:#12121a;--cyan:#FF7A1A;--purple:#E86A0E;--pink:#ff4d9e;
-  --green:#00ffaa;--orange:#ff9500;--muted:#888899;--border:rgba(255,255,255,0.08);
-  --glass:rgba(255,255,255,0.04);font-size:16px}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--bg);color:#e8e8f0;overflow-x:hidden}
-#orb-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-.slide{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:72px 40px;position:relative;text-align:center;overflow:hidden;z-index:1}
-@media(max-width:600px){.slide{padding:64px 22px}}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.visible{opacity:1;transform:none}
-.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .8s,transform .8s}
-.reveal-left.visible{opacity:1;transform:none}
-.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .8s,transform .8s}
-.reveal-right.visible{opacity:1;transform:none}
-.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.35s}.delay-4{transition-delay:.5s}
-#nav-dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:8px}
-.nav-dot{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s}
-.nav-dot.active{background:var(--cyan);transform:scale(1.4);box-shadow:0 0 8px rgba(255,122,26,0.5)}
-#export-btn{position:fixed;top:16px;right:16px;z-index:100;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#e8e8f0;padding:8px 16px;border-radius:99px;font-size:12px;cursor:pointer;font-family:inherit}
-h1{font-size:clamp(3rem,12vw,7rem);font-weight:900;letter-spacing:-.05em;line-height:1}
-h2{font-size:clamp(1.6rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1rem}
-.sub{color:var(--muted);font-size:clamp(1rem,2.2vw,1.2rem);max-width:580px;line-height:1.7;margin:0 auto 2rem}
-.grad{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.grad2{background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.overline{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:12px}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.badge{background:var(--glass);border:1px solid var(--border);border-radius:99px;padding:10px 18px;font-size:.85rem;font-weight:600}
-.badge-cyan{border-color:rgba(255,122,26,0.25);box-shadow:0 0 16px rgba(255,122,26,0.08)}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;width:100%;margin-top:2rem;text-align:left}
-@media(max-width:600px){.cards{grid-template-columns:1fr}}
-.card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:20px;transition:border-color .3s,transform .3s}
-.card:hover{transform:translateY(-4px)}
-.card-cyan{border-color:rgba(255,122,26,0.25);box-shadow:0 0 20px rgba(255,122,26,0.06)}
-.card-purple{border-color:rgba(232,106,14,0.25);box-shadow:0 0 20px rgba(232,106,14,0.06)}
-.card-green{border-color:rgba(0,255,170,0.25)}
-.card h3{font-size:1rem;margin-bottom:.4rem}
-.card p{font-size:.85rem;color:var(--muted);line-height:1.55}
-.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:2rem}
-.btn{padding:16px 28px;border-radius:14px;font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,filter .2s}
-.btn-p{background:linear-gradient(128deg,var(--cyan),rgba(232,106,14,0.7));color:#000;box-shadow:0 8px 28px rgba(255,122,26,0.3)}
-.btn-s{background:var(--glass);border:1px solid var(--border);color:#e8e8f0}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:2rem}
-/* mock UI from presentation */
-.score-ring{width:110px;height:110px;border-radius:50%;
-  background:conic-gradient(var(--green) 0% 87%,rgba(255,255,255,0.05) 87% 100%);
-  display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;margin:0 auto}
-.score-ring::before{content:'';position:absolute;inset:10px;border-radius:50%;background:var(--bg2)}
-.score-num{position:relative;z-index:1;font-size:28px;font-weight:900;color:var(--green)}
-.coach-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:680px}
-.coach-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px 10px;flex:1;min-width:100px;max-width:120px;text-align:center}
-.coach-card .ci{font-size:1.6rem;margin-bottom:6px}
-.coach-card h3{font-size:12px;font-weight:700}
-.coach-card p{font-size:10px;color:var(--muted)}
-.tone-pill{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:7px 14px;font-size:12px}
-.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:660px}
-.flow-box{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:13px;font-weight:600;text-align:center;min-width:120px}
-.flow-box.hl{border-color:rgba(255,68,68,0.4);color:#ff6b6b}
-.flow-box.hl2{border-color:rgba(255,149,0,0.4);color:var(--orange)}
-.flow-box.hl3{border-color:rgba(0,255,170,0.4);color:var(--green)}
-.flow-arrow{font-size:18px;color:var(--muted)}
-.body-map{width:min(100%,200px);height:280px;margin:0 auto;background:var(--glass);
-  border:1px solid rgba(255,122,26,0.2);border-radius:16px;position:relative;overflow:hidden}
-.muscle{position:absolute;border-radius:50%;background:rgba(255,122,26,0.15);border:1px solid rgba(255,122,26,0.3)}
-.equip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:480px;margin:0 auto}
-.equip{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:12px 8px;font-size:11px;font-weight:600;text-align:center}
-.equip.on{border-color:rgba(255,122,26,0.4);color:var(--cyan)}
-.quest-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:left;max-width:320px;margin:0 auto}
-.quest-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin-top:8px}
-.quest-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:3px}
-.archetype{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.arch{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:16px 20px;min-width:130px;text-align:center}
-.arch.on{border-color:rgba(232,106,14,0.5);box-shadow:0 0 20px rgba(232,106,14,0.15)}
-.arch .icon{font-size:2rem;margin-bottom:6px}
-.arch h3{font-size:13px;font-weight:700}
-.ex-count{font-size:clamp(3rem,10vw,5rem);font-weight:900;line-height:1}
-#s1{background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(232,106,14,0.12) 0%,transparent 70%)}
-.glow-ring{position:absolute;width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,122,26,0.06) 0%,transparent 70%);pointer-events:none;animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(255,122,26,0.2)}50%{box-shadow:0 0 80px rgba(232,106,14,0.3)}}
-@media print{#nav-dots,#export-btn,#orb-canvas{display:none!important}.slide{page-break-after:always;min-height:100vh}.reveal,.reveal-left,.reveal-right{opacity:1!important;transform:none!important}}
-
-.deck-shot{display:block;width:100%;height:auto;margin:0;object-fit:cover;object-position:top center}
-.phone-b:has(.deck-shot),.phone-body:has(.deck-shot),.phone-screen:has(.deck-shot),.phone-inner:has(.deck-shot),.term-b:has(.deck-shot){padding:0!important;min-height:0!important;overflow:hidden}
-.term-b .deck-shot{border-radius:0 0 12px 12px}
-.deck-shot-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
-.deck-shot-frame{width:min(100%,280px);border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-
-
-.qr-section{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:1.75rem}
-.qr-box{width:168px;height:168px;background:#fffaf3;border-radius:18px;padding:8px;display:flex;align-items:center;justify-content:center;border:2px solid #c9a227;box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(201,162,39,.28)}
-.qr-box img{width:148px;height:148px;display:block;border-radius:10px}
-.qr-label{font-size:.75rem;color:rgba(255,255,255,.45);letter-spacing:.08em;text-transform:uppercase}
-
+<title>PulseCap: Lift. Log it. Beat last time.</title>
+<meta name="description" content="Plan, log and track your training. Works offline.">
+<meta name="theme-color" content="#131313">
+<style>:root{--ground:#131313;--ink:#ffffff;--dim:#b8b6b2;--accent:#ff6a2b;--on:#1b0a02;--second:#131313}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 19px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,104px)}h2{font-size:clamp(36px,4.6vw,76px)}h3{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px}
+img{display:block;max-width:100%}
+.s{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;padding:clamp(28px,6vw,96px);background:var(--ground);color:var(--ink);display:grid;align-content:center;isolation:isolate}
+.lead{font-size:clamp(19px,1.7vw,27px);line-height:1.42;color:var(--dim);max-width:30em;margin-top:22px;text-wrap:pretty}
+.name{font-weight:600;font-size:clamp(18px,1.5vw,24px);margin-bottom:16px}
+.cover__obj{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1}
+.cover__txt{max-width:min(46%,760px)}
+.say{align-content:center}
+.say p{font:700 clamp(34px,5.2vw,86px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.035em;max-width:17em;text-wrap:balance}
+.feat{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,110px);align-items:center;padding-block:0}
+.feat__txt p{font-size:clamp(19px,1.7vw,27px);line-height:1.45;color:var(--dim);margin-top:22px;max-width:24em;text-wrap:pretty}
+.feat--flip .feat__txt{order:2}
+.feat__pic{position:relative;height:100vh;height:100svh;display:flex;justify-content:center;align-items:center;gap:28px}
+.phone{flex:none;height:min(80%,720px);aspect-ratio:390/844;border-radius:46px;overflow:hidden;background:#000;border:8px solid #0c0c0d;box-shadow:0 0 0 1.5px rgb(140 140 145/.55),0 40px 80px -30px rgb(0 0 0/.55)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.phone--back{margin-top:12vh}
+.wide{justify-items:center;text-align:center;gap:44px;align-content:end;padding-bottom:0}
+.mac{width:min(1240px,100%);border-radius:18px 18px 0 0;overflow:hidden;border:10px solid #0c0c0d;border-bottom:0;box-shadow:0 0 0 1.5px rgb(140 140 145/.5),0 -20px 80px -30px rgb(0 0 0/.5)}
+.mac img{width:100%}
+.keep{gap:56px}
+.keep__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.keep__cols p{color:var(--dim);font-size:clamp(18px,1.4vw,22px)}.keep__cols p+p{margin-top:12px}.keep__cols b{color:var(--ink);font-weight:600}
+.end{gap:18px}
+.end>*{max-width:min(48%,720px)}.end>img{max-width:none}.end>.fine{margin-top:6px;max-width:min(38%,540px)}.end>div{margin-bottom:28px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;margin-top:34px;border-radius:16px;background:var(--accent);color:var(--on);font-weight:650;text-decoration:none}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.addr{margin-top:20px;font-size:20px;color:var(--dim)}
+.fine{font-size:15px;color:var(--dim);max-width:60em}
+.mosaic{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;opacity:.96}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.cover--grid .cover__txt{max-width:900px;align-self:end}
+.cover--grid{align-content:end}
+.cover--grid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,var(--ground) 88%)}
+@media (max-width:760px){
+ .end>*,.end>.fine{max-width:none}
+ .cover,.app,.end{align-content:end;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+ .cover__txt{max-width:none}
+ .cover__obj{height:62%;object-position:82% 50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ .feat{grid-template-columns:1fr;padding-block:72px;gap:44px}.feat--flip .feat__txt{order:0}
+ .feat__pic{height:auto;gap:16px}.phone{height:auto;width:min(78%,300px);border-radius:40px;border-width:7px}
+ .feat__pic .phone:nth-child(2){display:none}
+ .keep__cols{grid-template-columns:1fr}
+ .wide{padding-inline:0;align-content:center;padding-block:72px}.wide h2{padding-inline:28px}.mac{border-radius:12px;border-width:5px;border-bottom-width:5px;width:calc(100% - 32px)}
+ .mosaic{grid-template-columns:repeat(2,1fr);height:70%}
+}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.s{height:900px;min-height:0;width:1600px;break-after:page;break-inside:avoid}.s:last-child{break-after:auto}.feat__pic{height:900px}.phone{height:700px;box-shadow:0 0 0 1.5px #8c8c91}.phone--back{margin-top:90px}.mac{box-shadow:none}.go{margin-top:24px}}
 </style>
-
-  <link rel="stylesheet" href="css/capricorn-core.css">
-  </head>
-<body>
-<div class="cap-scroll-progress" aria-hidden="true"></div>
-<canvas id="orb-canvas"></canvas>
-<div id="nav-dots"></div>
-<button id="export-btn" onclick="window.print()">⬇ Export PDF</button>
-
-<section class="slide" id="s1">
-  <div class="glow-ring"></div>
-  <div style="position:relative;z-index:2">
-    <div class="overline reveal">Offline training companion · v6.46.10</div>
-    <h1 class="grad reveal delay-1">PulseCap</h1>
-    <p class="sub reveal delay-2">Personalized Program Intelligence.</p>
-    <p class="reveal delay-3" style="color:rgba(255,255,255,0.3);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase">Scroll to explore ↓</p>
-  </div>
-</section>
-
-<section class="slide" id="s2">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">The Problem</div>
-    <h2 class="reveal delay-1">Training apps <span class="grad">miss the point.</span></h2>
-    <p class="sub reveal delay-2">Workout apps nag you to subscribe. Training and recovery live in silos. Your habits should stay on your phone.</p>
-    <div class="cards">
-      <div class="card reveal-left delay-1"><h3>📱 Subscription walls</h3><p>Workout apps nag you to subscribe before you can log a single set.</p></div>
-      <div class="card reveal-right delay-2"><h3>🌡️ Split training stack</h3><p>Training and recovery live in different apps that never talk — unless you pay for both.</p></div>
-      <div class="card reveal-left delay-3"><h3>🧪 Cloud data leaks</h3><p>Cloud fitness products leak habits, locations, and body data you never agreed to share.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s3">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Introducing</div>
-    <h2 class="grad reveal delay-1">PulseCap</h2>
-    <p class="sub reveal delay-2">Training logs, body tracking, recovery readiness, My Plan programs, and a rule-based Smart Coach that reads your history — no cloud account, no LLM.</p>
-    <div class="badges reveal delay-3">
-      <span class="badge badge-cyan">📱 PWA</span><span class="badge">🔒 Private</span><span class="badge">📴 Offline</span><span class="badge">📋 My Plan</span><span class="badge">🤖 Smart Coach</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s4">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Exercise Library</div>
-    <h2 class="reveal delay-1"><span class="ex-count grad">290</span> Exercises</h2>
-    <p class="sub reveal delay-2">Coaching cues · setup · mistakes · breathing · joint stress ratings per exercise</p>
-    <div class="badges reveal delay-3" style="margin-bottom:1.5rem">
-      <span class="badge badge-cyan">14 Muscle Groups</span>
-      <span class="badge">Difficulty Ratings</span>
-      <span class="badge">Custom Exercises</span>
-    </div>
-    <div class="cards reveal delay-4">
-      <div class="card"><h3>✓ Setup &amp; mistakes</h3><p>Per-exercise coaching detail</p></div>
-      <div class="card"><h3>✓ Joint stress heatmap</h3><p>Respects injury flags automatically</p></div>
-      <div class="card"><h3>✓ Progressions</h3><p>Regressions and spotter flags</p></div>
-      <div class="card"><h3>✓ Equipment filter</h3><p>Hides exercises you can't perform</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s5">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Body Tracking</div>
-    <h2 class="reveal delay-1">Interactive <span class="grad">Body Map</span></h2>
-    <div class="body-map reveal delay-2" style="margin-bottom:1.5rem">
-      <div class="muscle" style="width:40px;height:30px;left:50%;top:18%;transform:translateX(-50%)"></div>
-      <div class="muscle" style="width:50px;height:35px;left:50%;top:32%;transform:translateX(-50%)"></div>
-      <div class="muscle" style="width:28px;height:50px;left:30%;top:38%"></div>
-      <div class="muscle" style="width:28px;height:50px;right:30%;top:38%"></div>
-      <div class="muscle" style="width:36px;height:45px;left:38%;top:58%"></div>
-      <div class="muscle" style="width:36px;height:45px;right:38%;top:58%"></div>
-      <div style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)">Tap muscle → recovery status</div>
-    </div>
-    <div class="cards reveal delay-3">
-      <div class="card card-cyan"><h3>Front/back SVG</h3><p>Clickable muscles with recovery hours</p></div>
-      <div class="card card-purple"><h3>11 measurements</h3><p>Neck to calves · cm/in toggle · trend charts</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s6">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Programming</div>
-    <h2 class="reveal delay-1">Physique <span class="grad2">Archetype</span></h2>
-    <p class="sub reveal delay-2">Training adapts to your build — not a one-size template</p>
-    <div class="archetype reveal delay-3" style="margin-bottom:1.5rem">
-      <div class="arch on"><div class="icon">🏋️</div><h3>Athletic</h3></div>
-      <div class="arch"><div class="icon">💪</div><h3>Powerlifter</h3></div>
-      <div class="arch"><div class="icon">🔥</div><h3>Lean</h3></div>
-      <div class="arch"><div class="icon">📐</div><h3>Balanced</h3></div>
-    </div>
-    <div class="badges reveal delay-4">
-      <span class="badge">Fat Loss</span><span class="badge">Hypertrophy</span><span class="badge">Strength</span>
-      <span class="badge">Recomp</span><span class="badge">Maintenance</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s7">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Smart Coach</div>
-    <h2 class="reveal delay-1">5 Coaches <span class="grad">× 3 Tones</span></h2>
-    <div class="coach-row reveal delay-2" style="margin:1.5rem 0">
-      <div class="coach-card"><div class="ci">🧪</div><h3>Maya</h3><p>Scientist</p></div>
-      <div class="coach-card"><div class="ci">🔥</div><h3>Alex</h3><p>Drill Sgt</p></div>
-      <div class="coach-card"><div class="ci">⚡</div><h3>Sam</h3><p>Motivator</p></div>
-      <div class="coach-card"><div class="ci">🧘</div><h3>Zen</h3><p>Mindful</p></div>
-      <div class="coach-card"><div class="ci">💪</div><h3>Rex</h3><p>Powerlifter</p></div>
-    </div>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap" class="reveal delay-3">
-      <span class="tone-pill">🎯 Motivational</span>
-      <span class="tone-pill">🔬 Scientific</span>
-      <span class="tone-pill">💀 Hardcore</span>
-    </div>
-    <p class="sub reveal delay-4" style="margin-top:1.5rem">Goal-aware insights · deload signals · supplement timing</p>
-  </div>
-</section>
-
-<section class="slide" id="s8">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Daily Briefing</div>
-    <h2 class="reveal delay-1">Readiness <span class="grad">Score Ring</span></h2>
-    <div style="display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;margin:1.5rem 0" class="reveal delay-2">
-      <div class="deck-shot-frame"><img class="deck-shot" src="docs/screenshots/gallery/dark-mobile-008-nutrition.png" alt="PulseCap nutrition tracking" width="280" height="606" loading="lazy" decoding="async"></div></div>
-      <div style="text-align:left;font-size:14px;max-width:260px">
-        <div style="padding:6px 0;border-bottom:1px solid var(--border)">😴 Sleep · 85%</div>
-        <div style="padding:6px 0;border-bottom:1px solid var(--border)">💪 Soreness · 62%</div>
-        <div style="padding:6px 0;border-bottom:1px solid var(--border)">⚡ Energy · 90%</div>
-        <div style="padding:6px 0">🔥 Streak · 14 days</div>
-      </div>
-    </div>
-    <div class="deck-shot-frame reveal delay-2" style="margin:1.5rem auto"><img class="deck-shot" src="docs/screenshots/gallery/dark-mobile-001-dashboard.png" alt="PulseCap dashboard home screen" width="280" height="606" loading="lazy" decoding="async"></div>
-    <p class="sub reveal delay-3">0–100 score from sleep, soreness, stress, energy, hydration, streak, injuries — coach adjusts your plan</p>
-  </div>
-</section>
-
-<section class="slide" id="s9">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Safety</div>
-    <h2 class="reveal delay-1">Injury-aware <span class="grad">flow</span></h2>
-    <div class="flow reveal delay-2" style="margin:1.5rem 0">
-      <div class="flow-box hl">Log Injury</div><div class="flow-arrow">→</div>
-      <div class="flow-box hl2">Joint Stress</div><div class="flow-arrow">→</div>
-      <div class="flow-box hl">Flag Exercises</div><div class="flow-arrow">→</div>
-      <div class="flow-box hl2">Modify Plan</div><div class="flow-arrow">→</div>
-      <div class="flow-box hl3">Mark Recovered</div>
-    </div>
-    <div class="card card-green reveal delay-3" style="max-width:480px;margin:0 auto;text-align:center">
-      <p>Shoulder, knee, back flags block risky exercises by body part — automatically returns to full program when healed</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-myplan">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">My Plan</div>
-    <h2 class="reveal delay-1">Personalized <span class="grad">Program Intelligence</span></h2>
-    <p class="sub reveal delay-2">Opt-in training programs that prescribe today’s gym-floor session — still 100% on-device.</p>
-    <div class="cards reveal delay-3">
-      <div class="card card-cyan"><h3>🏋️ Machine-only PPL</h3><p>Built-in shoulder-safe push / pull / legs template with double progression, week-5 deload, Sunday rest.</p></div>
-      <div class="card"><h3>📄 Local import</h3><p>Text PDF, JSON, or paste — parsed in the browser with mandatory review. Nothing uploaded. Scanned PDFs unsupported (no OCR).</p></div>
-      <div class="card card-purple"><h3>🛡️ Safety first</h3><p>Acknowledgement required. Educational only — not medical clearance. Stop on sharp pain, clunk, or instability.</p></div>
-      <div class="card"><h3>🧠 Rules, not AI</h3><p>Smart Coach stays a rule-based Smart Assistant. No LLM claims.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s10">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Onboarding</div>
-    <h2 class="reveal delay-1">Equipment <span class="grad">Setup</span></h2>
-    <p class="sub reveal delay-2">4-step onboarding — goal, calibration, eight joints, equipment — hides lifts you should skip</p>
-    <div class="equip-grid reveal delay-3" style="margin-bottom:1.5rem">
-      <div class="equip on">🏋️ Barbell</div>
-      <div class="equip on">🔔 Dumbbells</div>
-      <div class="equip on">🪑 Bench</div>
-      <div class="equip">🔗 Cables</div>
-      <div class="equip on">🏃 Cardio</div>
-      <div class="equip">🤸 Bands</div>
-      <div class="equip on">📍 Pull-up</div>
-      <div class="equip">🏠 Home only</div>
-    </div>
-    <div class="badges reveal delay-4">
-      <span class="badge">PPL</span><span class="badge">Upper/Lower</span><span class="badge">Full Body</span>
-      <span class="badge">Bro Split</span><span class="badge">Strength</span><span class="badge">Home</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s11">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Gamification</div>
-    <h2 class="reveal delay-1">Hub & <span class="grad2">Quests</span></h2>
-    <div class="quest-card reveal delay-2" style="margin-bottom:12px">
-      <div style="font-weight:700;margin-bottom:4px">🏆 PR Wall Quest</div>
-      <div style="font-size:12px;color:var(--muted)">Beat 3 personal records this week</div>
-      <div class="quest-bar"><div class="quest-fill" style="width:66%"></div></div>
-      <div style="font-size:10px;color:var(--cyan);margin-top:4px">2 / 3 complete</div>
-    </div>
-    <div class="quest-card reveal delay-3">
-      <div style="font-weight:700;margin-bottom:4px">🔥 Consistency Streak</div>
-      <div style="font-size:12px;color:var(--muted)">Log 5 workouts in 7 days</div>
-      <div class="quest-bar"><div class="quest-fill" style="width:80%"></div></div>
-      <div style="font-size:10px;color:var(--cyan);margin-top:4px">4 / 5 complete</div>
-    </div>
-    <p class="sub reveal delay-4" style="margin-top:1.5rem">Achievement badges · PR wall · strength trends · 15 unique milestones</p>
-  </div>
-</section>
-
-<section class="slide" id="s-market">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Market</div>
-    <h2 class="reveal delay-1">$14B+ fitness app market — <span class="grad">broken UX</span></h2>
-    <p class="sub reveal delay-2">Consumers pay subscriptions for cloud logging while gyms stay offline. Privacy backlash is real.</p>
-    <div class="cards reveal delay-3">
-      <div class="card card-cyan"><h3>📱 500M+ gym-goers</h3><p>Global smartphone penetration makes PWAs viable distribution — no App Store tax on day one.</p></div>
-      <div class="card"><h3>🔒 Privacy wave</h3><p>Health data on-device beats another SaaS account after Strava and MyFitnessPal breaches.</p></div>
-      <div class="card card-purple"><h3>🏠 Home gym boom</h3><p>Equipment-aware programming matters more post-pandemic — generic apps still ignore barbell vs bands.</p></div>
-      <div class="card"><h3>🧠 Coach gap</h3><p>Rule-based Smart Coach covers daily programming and logging on-device. It is not an LLM and does not replace in-person form coaching or clinical care.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-compete">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Competition</div>
-    <h2 class="reveal delay-1">Why PulseCap <span class="grad2">wins</span></h2>
-    <div class="cards reveal delay-2">
-      <div class="card"><h3>Strong / Hevy</h3><p>Great loggers — no recovery tracking, no readiness ring, cloud-first.</p></div>
-      <div class="card card-cyan"><h3>MyFitnessPal</h3><p>Nutrition focus — training is an afterthought; ads and accounts required.</p></div>
-      <div class="card card-purple"><h3>Apple Fitness+</h3><p>Video classes — not adaptive programming for your equipment and joints.</p></div>
-      <div class="card card-green"><h3>PulseCap</h3><p>290 unique exercises · My Plan · Smart Coach (rules) · injury flow · offline · your data never leaves.</p></div>
-    </div>
-    <p class="sub reveal delay-3" style="margin-top:1.5rem;font-size:.85rem">Positioning: <strong>offline training companion</strong> — not another cloud-only workout logger.</p>
-  </div>
-</section>
-
-<section class="slide" id="s-tech">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Architecture</div>
-    <h2 class="reveal delay-1">Zero dependencies. <span class="grad">Maximum trust.</span></h2>
-    <div class="badges reveal delay-2" style="margin-bottom:1.5rem">
-      <span class="badge badge-cyan">Vanilla JS</span><span class="badge">localStorage</span><span class="badge">Service Worker</span><span class="badge">GitHub Pages</span>
-    </div>
-    <div class="cards reveal delay-3">
-      <div class="card"><h3>📦 No npm runtime</h3><p>Shipped as static files — auditable, fast, survives decade-long offline use.</p></div>
-      <div class="card"><h3>🎨 Dark & Light</h3><p>Match device, Dark, or Light — Settings. No fake 9-theme strip.</p></div>
-      <div class="card"><h3>👥 Multi-profile</h3><p>Isolated namespaces — family gym sharing without account servers.</p></div>
-      <div class="card"><h3>📤 JSON export</h3><p>Full backup before device migration — you own the file.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-roadmap">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Roadmap</div>
-    <h2 class="reveal delay-1">Phase 3–4 <span class="grad">vision</span></h2>
-    <div class="flow reveal delay-2" style="margin:1.5rem 0">
-      <div class="flow-box hl3">PWA ✅</div><div class="flow-arrow">→</div>
-      <div class="flow-box hl3">Home Screen</div><div class="flow-arrow">→</div>
-      <div class="flow-box">Offline SW</div><div class="flow-arrow">→</div>
-      <div class="flow-box hl3">Coach tools</div>
-    </div>
-    <div class="cards reveal delay-3">
-      <div class="card card-cyan"><h3>⌚ Watch companion</h3><p>Rest timer + HR import — local sync only.</p></div>
-      <div class="card"><h3>📊 CSV import</h3><p>Strong/Hevy migration path for switchers.</p></div>
-      <div class="card card-purple"><h3>🏋️ Program sharing (planned)</h3><p>Peer-to-peer JSON import/export — on the roadmap, not shipped yet.</p></div>
-      <div class="card"><h3>💎 100% free</h3><p>All features unlocked — no Pro tier or paywall (G-2).</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-family">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Cap portfolio</div>
-    <h2 class="reveal delay-1">One builder. <span class="grad">Six sovereign Caps.</span></h2>
-    <p class="sub reveal delay-2">PulseCap sits beside VaultCap (life), LedgerCap (wealth), SteadyCap (recovery), PrismCap (play), DeePonyCap (collect).</p>
-    <div class="badges reveal delay-3">
-      <span class="badge">VaultCap 🔐</span><span class="badge badge-cyan">PulseCap 💪</span><span class="badge">PrismCap 🎮</span>
-      <span class="badge">SteadyCap 🌿</span><span class="badge">LedgerCap 📊</span><span class="badge">DeePonyCap 🦄</span>
-    </div>
-    <p class="sub reveal delay-4" style="margin-top:1.5rem;font-size:.85rem">Shared ethos: offline-first · local data · no accounts · investor-grade pitch decks per app.</p>
-  </div>
-</section>
-
-<section class="slide" id="s12">
-  <div style="max-width:800px;width:100%">
-    <div class="overline reveal">Platform</div>
-    <h2 class="reveal delay-1">Offline-First <span class="grad">PWA</span></h2>
-    <div class="cards reveal delay-2">
-      <div class="card card-cyan"><h3>📴 100% offline</h3><p>Service worker cache-first pulsecap-v121</p></div>
-      <div class="card"><h3>📲 Install</h3><p>Safari → Share → Add to Home Screen (iOS) · Chrome install on Android/desktop</p></div>
-      <div class="card card-purple"><h3>🎨 Dark & Light</h3><p>Match device or pin Dark / Light in Settings</p></div>
-      <div class="card"><h3>📤 JSON export</h3><p>Full backup before device reset · plan import never uploads</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s13">
-  <div style="max-width:700px;width:100%">
-    <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,rgba(255,122,26,0.2),rgba(232,106,14,0.2));
-      border:2px solid rgba(255,122,26,0.4);display:flex;align-items:center;justify-content:center;
-      font-size:2rem;font-weight:800;margin:0 auto 1.5rem;box-shadow:0 0 40px rgba(255,122,26,0.2)" class="reveal">SA</div>
-    <h2 class="reveal delay-1">Shamikh Ahmed</h2>
-    <p class="sub reveal delay-2" style="font-style:italic;border-left:3px solid var(--cyan);padding-left:16px;text-align:left">
-      "Generic apps couldn't adapt to my injuries, equipment, or goals — and I refused to let a corporation own my health data."
-    </p>
-    <p class="sub reveal delay-3" style="font-size:.9rem">14 dev sessions · Zero dependencies · Part of the Cap family</p>
-  </div>
-</section>
-
-<section class="slide" id="s-biz">
-  <div style="max-width:820px;width:100%">
-    <div class="overline reveal">Business model</div>
-    <h2 class="reveal delay-1">Free offline PWA <span class="grad">today</span></h2>
-    <div class="cards reveal delay-2">
-      <div class="card card-cyan"><h3>Free core</h3><p>Offline training companion — no account wall, no sync tax. v6.46.10 is the verified ship build.</p></div>
-      <div class="card"><h3>Honest ceiling</h3><p>No paid gates until real monetization ships. Smart Coach stays rules-based.</p></div>
-      <div class="card card-purple"><h3>PWA path</h3><p>Safari → Add to Home Screen — same codebase, no native shell required.</p></div>
-      <div class="card"><h3>Out of scope</h3><p>No HealthKit / Watch / cloud LLM / B2B dashboards unless owner reverses.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s-roadmap-b">
-  <div style="max-width:820px;width:100%">
-    <div class="overline reveal">Roadmap</div>
-    <h2 class="reveal delay-1">Next <span class="grad">12 months</span></h2>
-    <div class="cards reveal delay-2">
-      <div class="card"><h3>Q3 — Polish</h3><p>Investor decks, screenshot pipeline, App Store prep.</p></div>
-      <div class="card card-cyan"><h3>Q4 — Depth</h3><p>More program templates, export workflows, larger offline media packs.</p></div>
-      <div class="card"><h3>Q1 — Pro</h3><p>Stripe-backed Pro unlock — still offline-first data.</p></div>
-      <div class="card card-purple"><h3>Q2 — Scale</h3><p>Capricorn hub subscriptions bundle all six apps.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="s14">
-  <div style="max-width:800px;width:100%;position:relative">
-    <div class="glow-ring" style="position:absolute;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%)"></div>
-    <div class="overline reveal" style="position:relative">Ship It</div>
-    <h1 class="grad reveal delay-1" style="font-size:clamp(2.5rem,8vw,4.5rem);position:relative">Train with intention.</h1>
-    <p class="sub reveal delay-2" style="position:relative">Your training log, your PRs, your recovery — on your phone, offline.</p>
-    <p class="sub reveal delay-2" style="position:relative;font-size:.75rem;max-width:420px;margin:12px auto 0;line-height:1.45">Educational only — not medical advice. Install: Safari → Share → Add to Home Screen.</p>
-    <div class="btn-row reveal delay-3" style="position:relative">
-      <a class="btn btn-p" href="https://shamikhahmed.github.io/PulseCap/" target="_blank" rel="noopener">💪 Open PulseCap</a>
-      <a class="btn btn-s" href="presentation.html">📊 Presentation</a>
-      <a class="btn btn-s" href="landing.html">🌐 Landing</a>
-      <a class="btn btn-s" href="privacy.html">🔒 Privacy</a>
-    </div>
-    <div class="qr-section reveal delay-3">
-      <div class="qr-box">
-        <img src="assets/qr-pulsecap.png" width="148" height="148" alt="QR code — open PulseCap on your phone" decoding="async">
-      </div>
-      <span class="qr-label">Scan to open on your phone</span>
-    </div>
-    <p class="reveal delay-4" style="margin-top:2.5rem;font-size:.75rem;color:rgba(255,255,255,0.25);position:relative">© 2026 Shamikh Ahmed · shamikhahmed.github.io/PulseCap</p>
-  </div>
-</section>
-
-<script>
-// orb canvas (matches presentation.html)
-(function(){
-var c=document.getElementById('orb-canvas'),ctx=c.getContext('2d'),orbs=[];
-function resize(){c.width=innerWidth;c.height=innerHeight}
-function init(){orbs=[];var cols=['rgba(255,122,26,','rgba(232,106,14,','rgba(255,77,158,'];
-for(var i=0;i<8;i++)orbs.push({x:Math.random()*c.width,y:Math.random()*c.height,r:120+Math.random()*160,
-vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,color:cols[i%3],alpha:.04+Math.random()*.05})}
-function draw(){ctx.clearRect(0,0,c.width,c.height);orbs.forEach(function(o){
-o.x+=o.vx;o.y+=o.vy;if(o.x<-o.r)o.x=c.width+o.r;if(o.x>c.width+o.r)o.x=-o.r;
-if(o.y<-o.r)o.y=c.height+o.r;if(o.y>c.height+o.r)o.y=-o.r;
-var g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
-g.addColorStop(0,o.color+o.alpha+')');g.addColorStop(1,o.color+'0)');
-ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill()});
-requestAnimationFrame(draw)}
-resize();init();draw();addEventListener('resize',function(){resize();init()})})();
-
-const slides=document.querySelectorAll('.slide'),navDots=document.getElementById('nav-dots');
-let currentSlide=0;
-slides.forEach((_,i)=>{const d=document.createElement('button');d.className='nav-dot'+(i===0?' active':'');d.onclick=()=>slides[i].scrollIntoView({behavior:'smooth'});navDots.appendChild(d)});
-function updateDots(){let idx=0;slides.forEach((s,i)=>{if(Math.abs(s.getBoundingClientRect().top)<innerHeight/2)idx=i});currentSlide=idx;navDots.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('active',i===idx))}
-addEventListener('scroll',updateDots,{passive:true});
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();if(currentSlide<slides.length-1)slides[currentSlide+1].scrollIntoView({behavior:'smooth'})}
-  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();if(currentSlide>0)slides[currentSlide-1].scrollIntoView({behavior:'smooth'})}
-});
-let ty=0;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY;if(Math.abs(dy)>50){if(dy>0&&currentSlide<slides.length-1)slides[currentSlide+1].scrollIntoView({behavior:'smooth'});else if(dy<0&&currentSlide>0)slides[currentSlide-1].scrollIntoView({behavior:'smooth'})}},{passive:true});
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
-document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
-setTimeout(()=>document.querySelectorAll('#s1 .reveal').forEach(el=>el.classList.add('visible')),100);
+</head>
+<body class="dark">
+<main><section class="s cover"><img class="cover__obj" src="assets/pitch/object.webp" alt="A 20 kilogram weight plate"><div class="cover__txt"><p class="name">PulseCap</p><h1>Lift. Log it. Beat last time.</h1><p class="lead">Plan, log and track your training. Works offline.</p></div></section>
+<section class="s say"><p>Nobody remembers what they lifted three Tuesdays ago.</p></section>
+<section class="s feat"><div class="feat__txt"><h2>Today, decided.</h2><p>Open it and the session is waiting: what to lift, how heavy, how many. Miss a day and the plan waits for you.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/1.webp" alt="PulseCap: Today, decided." loading="lazy" decoding="async"></figure><figure class="phone phone--back"><img src="assets/pitch/2.webp" alt="PulseCap: Today, decided." loading="lazy" decoding="async"></figure></div></section>
+<section class="s feat feat--flip"><div class="feat__txt"><h2>It knows a sore shoulder.</h2><p>Tell it what hurts and the lifts that load that joint leave your plan. Every muscle still gets work.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/3.webp" alt="PulseCap: It knows a sore shoulder." loading="lazy" decoding="async"></figure></div></section>
+<section class="s feat"><div class="feat__txt"><h2>Progress you can point at.</h2><p>Records, body measurements and photos, all kept on your phone.</p></div><div class="feat__pic"><figure class="phone "><img src="assets/pitch/4.webp" alt="PulseCap: Progress you can point at." loading="lazy" decoding="async"></figure><figure class="phone phone--back"><img src="assets/pitch/5.webp" alt="PulseCap: Progress you can point at." loading="lazy" decoding="async"></figure></div></section>
+<section class="s keep"><h2>Yours, and only yours.</h2><div class="keep__cols"><div><h3>Stays on your device</h3><p>Workouts, plans, PRs, body measurements, progress photos and nutrition.</p></div><div><h3>May leave it</h3><p><b>Nothing for your data.</b> Optional voice logging uses your browser’s speech service, which may process audio — type instead if you prefer.</p></div><div><h3>Never</h3><p>No adverts, no trackers, no account.</p></div></div></section>
+<section class="s end"><img class="cover__obj" src="assets/pitch/object.webp" alt="" loading="lazy"><div><h2>Open it now.</h2><p class="lead">Free, no account. Add it to your Home Screen and it works offline.</p><p><a class="go" href="./">Open PulseCap</a></p><p class="addr">shamikhahmed.github.io/PulseCap</p></div><p class="fine">PulseCap gives general training guidance, not medical advice. Stop and get medical help if you feel pain, dizziness or chest discomfort.</p><p class="fine">Pictures show made-up sample data. © 2026 Capricorn Systems, Karachi.</p></section></main>
+<script>(function(){
+  var s=[].slice.call(document.querySelectorAll('.s'));
+  function go(d){var y=scrollY+innerHeight/2,i=s.findIndex(function(e){return e.offsetTop+e.offsetHeight>y});i=Math.max(0,Math.min(s.length-1,(i<0?s.length-1:i)+d));s[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(A|BUTTON|INPUT)$/.test(e.target.tagName)&&e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(-1)}});
+})();
 </script>
-
-<p class="anim" style="margin-top:18px;font-size:14px"><a href="https://shamikhahmed.github.io/apps/pulsecap/" style="color:inherit">Example stories · PulseCap</a> · <a href="https://shamikhahmed.github.io/stories/" style="color:inherit">All examples</a></p>
 </body>
 </html>
