@@ -217,7 +217,6 @@ No install, no build step, no dependencies.
 ## Author
 
 **Shamikh Ahmed**  
-Director, NEWS Logistics · Founder, TheSolution360  
 MSc Logistics & Operations Management, Cardiff University
 MSc Accounting & Finance, BPP University London  
 Karachi, Pakistan
